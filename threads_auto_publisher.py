@@ -79,8 +79,20 @@ def _build_threads_text_for_topic(topic: dict) -> str:
     return header[:max_head_len] + "...\n\n" + compact_body + footer
 
 
+PRIORITY_SLUGS = [
+    "topic-lancers-seo",
+    "topic-youtube-script",
+    "topic-gakuchika-es",
+    "topic-pairs-line",
+    "topic-zh-japanese-ai-audit",
+    "topic-en-japanese-ai-audit",
+    "topic-konkatsu-profile",
+    "topic-mercari-fake",
+]
+
+
 def generate_threads_post_queue(topics: list = None) -> list:
-    """全SEOトピックのThreads投稿キュー（500文字以内）を生成し threads_posts_ready.json に保存"""
+    """全SEOトピックのThreads投稿キュー（500文字以内）をCVR優先順で生成し threads_posts_ready.json に保存"""
     if topics is None:
         topics = list(seo.SEO_TOPICS)
         if len(topics) <= 20:
@@ -95,8 +107,14 @@ def generate_threads_post_queue(topics: list = None) -> list:
             except Exception:
                 pass
 
+    def _priority_key(t):
+        sb = t["slug"].replace(".html", "")
+        return (0, PRIORITY_SLUGS.index(sb)) if sb in PRIORITY_SLUGS else (1, sb)
+
+    ordered_topics = sorted(topics, key=_priority_key)
+
     queue = []
-    for idx, t in enumerate(topics, 1):
+    for idx, t in enumerate(ordered_topics, 1):
         slug_base = t["slug"].replace(".html", "")
         text = _build_threads_text_for_topic(t)
         queue.append(
@@ -172,6 +190,9 @@ def post_to_threads(post_text: str) -> dict:
             if not creation_id:
                 return {"ok": False, "method": "official_api", "step": "no_creation_id", "error": r_create.text[:250]}
 
+            # コンテナ処理完了待ち（Meta公式推奨）
+            time.sleep(3)
+
             r_pub = requests.post(
                 f"https://graph.threads.net/v1.0/{user_id}/threads_publish",
                 data={
@@ -181,7 +202,25 @@ def post_to_threads(post_text: str) -> dict:
                 timeout=15,
             )
             if r_pub.status_code in (200, 201):
-                return {"ok": True, "method": "official_api", "post_id": r_pub.json().get("id"), "status_code": r_pub.status_code}
+                post_id = r_pub.json().get("id")
+                permalink = None
+                try:
+                    r_meta = requests.get(
+                        f"https://graph.threads.net/v1.0/{post_id}",
+                        params={"fields": "id,permalink,timestamp", "access_token": access_token},
+                        timeout=10,
+                    )
+                    if r_meta.status_code == 200:
+                        permalink = r_meta.json().get("permalink")
+                except Exception:
+                    pass
+                return {
+                    "ok": True,
+                    "method": "official_api",
+                    "post_id": post_id,
+                    "permalink": permalink,
+                    "status_code": r_pub.status_code,
+                }
             return {"ok": False, "method": "official_api", "step": "publish", "status": r_pub.status_code, "error": r_pub.text[:250]}
         except Exception as e:
             return {"ok": False, "method": "official_api", "error": str(e)}
@@ -279,6 +318,7 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
                 "published_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "method": res.get("method"),
                 "post_id": res.get("post_id"),
+                "permalink": res.get("permalink"),
                 "code": res.get("code"),
                 "title": item["title"],
             }
