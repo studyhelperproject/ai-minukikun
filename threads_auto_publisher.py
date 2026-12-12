@@ -249,7 +249,35 @@ def has_threads_auth() -> dict:
     return {"configured": False, "auth_type": None}
 
 
-def _publish_official_threads_item(user_id: str, access_token: str, text: str, reply_to_id: str = None) -> dict:
+def _select_threads_topic_tag(slug: str) -> str:
+    """Threads公式APIの topic_tag パラメータ用（1〜50文字、ピリオド・アンパサンド禁止）"""
+    s = (slug or "").lower()
+    if any(k in s for k in ("lancers", "crowdworks", "seo", "pr-", "translation", "kindle")):
+        return "Webライター"
+    if any(k in s for k in ("youtube", "tiktok")):
+        return "動画編集"
+    if any(k in s for k in ("pairs", "konkatsu", "romance", "counseling")):
+        return "マッチングアプリ"
+    if any(k in s for k in ("gakuchika", "univ", "book", "scholarship", "nursing", "civil", "programming")):
+        return "就活"
+    if any(k in s for k in ("mercari", "ec-")):
+        return "メルカリ"
+    if "zh-" in s:
+        return "跨境电商"
+    if "en-" in s:
+        return "Localization"
+    if any(k in s for k in ("salon", "openchat", "instagram", "giveaway", "fukugyou")):
+        return "副業"
+    return "ChatGPT"
+
+
+def _publish_official_threads_item(
+    user_id: str,
+    access_token: str,
+    text: str,
+    reply_to_id: str = None,
+    topic_tag: str = None,
+) -> dict:
     """単一のThreads投稿（またはリプライ）を作成・待機・リトライ付きで確実に公開"""
     create_data = {
         "media_type": "TEXT",
@@ -258,12 +286,21 @@ def _publish_official_threads_item(user_id: str, access_token: str, text: str, r
     }
     if reply_to_id:
         create_data["reply_to_id"] = reply_to_id
+    elif topic_tag:
+        create_data["topic_tag"] = topic_tag
 
     r_create = requests.post(
         f"https://graph.threads.net/v1.0/{user_id}/threads",
         data=create_data,
         timeout=15,
     )
+    if r_create.status_code not in (200, 201) and "topic_tag" in create_data:
+        create_data.pop("topic_tag", None)
+        r_create = requests.post(
+            f"https://graph.threads.net/v1.0/{user_id}/threads",
+            data=create_data,
+            timeout=15,
+        )
     if r_create.status_code not in (200, 201):
         return {"ok": False, "method": "official_api", "step": "create", "status": r_create.status_code, "error": r_create.text[:250]}
 
@@ -308,9 +345,9 @@ def _publish_official_threads_item(user_id: str, access_token: str, text: str, r
     return {"ok": False, "method": "official_api", "step": "publish_retry_exhausted", "error": last_err}
 
 
-def post_to_threads(post_text: str, reply_text: str = None) -> dict:
+def post_to_threads(post_text: str, reply_text: str = None, topic_tag: str = None) -> dict:
     """
-    Meta公式Threads API（方式A：本投稿[URLなし]＋自動リプライ[URLあり]の2連ツリー投稿）
+    Meta公式Threads API（方式A：本投稿[URLなし＋topic_tag]＋自動リプライ[URLあり]の2連ツリー投稿）
     またはブラウザセッションCookie API（方式B）でThreadsへ投稿
     """
     access_token = os.getenv("THREADS_ACCESS_TOKEN", "").strip()
@@ -319,7 +356,7 @@ def post_to_threads(post_text: str, reply_text: str = None) -> dict:
     # 方式A: Meta公式 Threads Publishing API
     if access_token and user_id:
         try:
-            main_res = _publish_official_threads_item(user_id, access_token, post_text)
+            main_res = _publish_official_threads_item(user_id, access_token, post_text, topic_tag=topic_tag)
             if not main_res.get("ok"):
                 return main_res
 
@@ -491,8 +528,9 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
     for item in queue:
         if item["slug"] in published_log:
             continue
-        res = post_to_threads(item["text"], reply_text=item.get("reply_text"))
-        results.append({"slug": item["slug"], **res})
+        t_tag = _select_threads_topic_tag(item["slug"])
+        res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag)
+        results.append({"slug": item["slug"], "topic_tag": t_tag, **res})
         if res.get("ok"):
             published_log[item["slug"]] = {
                 "published_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
@@ -501,7 +539,8 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
                 "permalink": res.get("permalink"),
                 "reply_post_id": res.get("reply_post_id"),
                 "reply_permalink": res.get("reply_permalink"),
-                "format": "2_step_tree_no_url_hook",
+                "topic_tag": t_tag,
+                "format": "2_step_tree_no_url_hook_with_topic_tag",
                 "code": res.get("code"),
                 "title": item["title"],
             }
