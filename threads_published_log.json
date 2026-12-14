@@ -195,5 +195,17 @@
     "format": "2_step_tree_no_url_hook_with_topic_tag",
     "code": null,
     "title": "チャット占い・悩み相談の鑑定結果、「実はChatGPTのコピペ？」AI代筆を3秒で真贋判定"
+  },
+  "topic-daily-report": {
+    "published_at": "2026-12-14 18:56:35",
+    "method": "official_api",
+    "post_id": "17958171996325041",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/Dg8JcWDmEQa",
+    "reply_post_id": "18037971296908997",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/Dg8JdgjGKmA",
+    "topic_tag": "ChatGPT",
+    "format": "2_step_tree_no_url_hook_with_topic_tag",
+    "code": null,
+    "title": "新入社員・部下の「日報・週報・研修レポート」がChatGPT丸投げか3秒で判定する監査ツール"
   }
 }
