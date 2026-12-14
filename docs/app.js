@@ -918,17 +918,20 @@ function renderPremiumSection(data) {
             ⚠️ この入力データから「要注意AIシグナル ${highRiskCount}箇所（残り${hiddenSentencesCount}文）」が検出されました
           </div>
           <div style="font-size: 1.04rem; font-weight: 800; margin-bottom: 0.4rem;">
-            AI疑惑スコア ${scoreVal}% の決定的証拠＆「相手が言い逃れできない確認・差し戻し文面3選」を今すぐ解放
+            AI疑惑スコア ${scoreVal}% の決定的証拠＆「そのまま送れる追及・差し戻し・返金交渉文面18種」を今すぐ解放
           </div>
-          <p style="font-size: 0.8rem; color: var(--text-muted); max-width: 490px; margin-bottom: 0.85rem;">
-            公式noteで <strong>¥980（7日間・徹底監査パス / 自動課金なし）</strong> を購入してシリアルコードを入力すると、隠された全${hiddenSentencesCount}文のAI根拠ハイライト・コピペ即利用可能な追及テンプレート・公式監査証明書PDF保存が<strong>10秒でアンロック</strong>されます。
+          <p style="font-size: 0.8rem; color: var(--text-muted); max-width: 510px; margin-bottom: 0.85rem;">
+            公式note（<strong>自動課金なし・返金申請対応</strong>）でシリアルコードを取得すると、全${hiddenSentencesCount}文のAI根拠ハイライト・本人文体乖離の詳細・実践テンプレ大全（計4,949文字超）・公式監査証明書PDFが<strong>10秒で全解放</strong>されます。外注1件のハズレ（¥3,000〜¥10,000）を阻止するだけで即回収できます。
           </p>
           <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
-            <a href="https://note.com/safe_swift4998/n/na1af72c84723" target="_blank" rel="noopener noreferrer" class="btn btn-gold" onclick="openPaywallModal('診断結果からnote直行')">
-              📝 公式noteでシリアルコードを取得（¥980）↗
+            <a href="https://note.com/safe_swift4998/n/nc01f29891fed" target="_blank" rel="noopener noreferrer" class="btn btn-gold" onclick="openPaywallModal('診断結果から¥500パス')">
+              🪙 ワンコインで全機能解放（¥500）↗
+            </a>
+            <a href="https://note.com/safe_swift4998/n/na1af72c84723" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: var(--gold); color: var(--gold);" onclick="openPaywallModal('診断結果から¥980総合パス')">
+              👑 7日間徹底パス（¥980）↗
             </a>
             <button class="btn btn-primary" onclick="openPaywallModal('診断結果内ロック解除')">
-              🔑 取得済みコードを入力してアンロック
+              🔑 取得済みコードを入力
             </button>
           </div>
         </div>
