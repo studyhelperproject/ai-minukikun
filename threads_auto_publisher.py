@@ -187,6 +187,12 @@ def _build_threads_pair_for_topic(topic: dict) -> tuple:
     slug_base = slug.replace(".html", "")
     if slug_base in CUSTOM_VIRAL_HOOKS:
         main_txt, reply_txt = CUSTOM_VIRAL_HOOKS[slug_base]
+        if "リプ欄" not in main_txt:
+            suffix = "\n（※無料3秒チェッカー＆交渉テンプレはリプ欄👇）"
+            if len(main_txt) + len(suffix) <= 495:
+                main_txt = main_txt + suffix
+            else:
+                main_txt = main_txt[: 495 - len(suffix) - 1] + "…" + suffix
         return main_txt[:495], reply_txt[:495]
 
     h1 = topic.get("h1", "")
@@ -225,15 +231,18 @@ def _build_threads_pair_for_topic(topic: dict) -> tuple:
     else:
         point3 = checklist[2] if len(checklist) > 2 else ""
         main_txt = (
-            f"【保存版】{h1[:46]}の『3秒見抜きチェックリスト』📌\n\n"
-            f"✅ {point1[:95]}\n"
-            + (f"✅ {point2[:85]}\n" if point2 else "")
-            + (f"✅ {point3[:80]}\n" if point3 else "")
-            + "\n1つでも当てはまったら高確率でChatGPT生成・テンプレ運用のサインです。後で見返せるよう保存（いいね）推奨✍️"
+            f"【保存版】{h1[:44]}の『3秒見抜きチェックリスト』📌\n\n"
+            f"✅ {point1[:90]}\n"
+            + (f"✅ {point2[:80]}\n" if point2 else "")
+            + (f"✅ {point3[:75]}\n" if point3 else "")
+            + "\n1つでも当てはまったらAI生成・テンプレのサイン。見返せるよう保存（いいね）推奨✍️\n"
+            + "（※無料3秒チェッカー＆差し戻しテンプレはリプ欄👇）"
         )
         reply_txt = (
             f"登録不要・外部サーバー送信ゼロで今すぐ3秒真贋チェックできます👇\n{tool_url}\n\n"
-            f"※さらに詳しい見抜き方＆追及・差し戻しテンプレはこちら：\n{APP_URL}{slug}"
+            "※差し戻し・交渉テンプレ18種＋Pro全機能コード：\n"
+            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n"
+            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
         )
 
     return main_txt[:495], reply_txt[:495]
@@ -341,13 +350,19 @@ def _publish_official_threads_item(
     text: str,
     reply_to_id: str = None,
     topic_tag: str = None,
+    image_url: str = None,
+    _allow_text_fallback: bool = True,
 ) -> dict:
-    """単一のThreads投稿（またはリプライ）を作成・待機・リトライ付きで確実に公開"""
+    """単一のThreads投稿（画像付きIMAGE または テキストTEXT・リプライ）を作成・待機・リトライ付きで公開"""
+    use_image = (reply_to_id is None) and bool(image_url)
+    media_type = "IMAGE" if use_image else "TEXT"
     create_data = {
-        "media_type": "TEXT",
+        "media_type": media_type,
         "text": text[:495],
         "access_token": access_token,
     }
+    if use_image:
+        create_data["image_url"] = image_url
     if reply_to_id:
         create_data["reply_to_id"] = reply_to_id
     elif topic_tag:
@@ -366,16 +381,36 @@ def _publish_official_threads_item(
             timeout=15,
         )
     if r_create.status_code not in (200, 201):
-        return {"ok": False, "method": "official_api", "step": "create", "status": r_create.status_code, "error": r_create.text[:250]}
+        if use_image and _allow_text_fallback:
+            return _publish_official_threads_item(
+                user_id,
+                access_token,
+                text,
+                reply_to_id=reply_to_id,
+                topic_tag=topic_tag,
+                image_url=None,
+                _allow_text_fallback=False,
+            )
+        return {"ok": False, "method": "official_api", "media_type": media_type, "step": "create", "status": r_create.status_code, "error": r_create.text[:250]}
 
     creation_id = r_create.json().get("id")
     if not creation_id:
-        return {"ok": False, "method": "official_api", "step": "no_creation_id", "error": r_create.text[:250]}
+        if use_image and _allow_text_fallback:
+            return _publish_official_threads_item(
+                user_id,
+                access_token,
+                text,
+                reply_to_id=reply_to_id,
+                topic_tag=topic_tag,
+                image_url=None,
+                _allow_text_fallback=False,
+            )
+        return {"ok": False, "method": "official_api", "media_type": media_type, "step": "no_creation_id", "error": r_create.text[:250]}
 
-    # コンテナ処理完了待ち＋最大3回リトライ（一時的な処理中エラーによるサイレント失敗を防止）
+    # コンテナ処理完了待ち＋最大3回リトライ（画像処理時間も含め十分な待機）
     last_err = None
     for attempt in range(3):
-        time.sleep(4 + attempt * 3)
+        time.sleep((6 if use_image else 4) + attempt * 3)
         r_pub = requests.post(
             f"https://graph.threads.net/v1.0/{user_id}/threads_publish",
             data={
@@ -400,18 +435,33 @@ def _publish_official_threads_item(
             return {
                 "ok": True,
                 "method": "official_api",
+                "media_type": media_type,
+                "image_url": image_url if use_image else None,
                 "post_id": post_id,
                 "permalink": permalink,
                 "status_code": r_pub.status_code,
             }
         last_err = f"HTTP {r_pub.status_code}: {r_pub.text[:200]}"
 
-    return {"ok": False, "method": "official_api", "step": "publish_retry_exhausted", "error": last_err}
+    if use_image and _allow_text_fallback:
+        fb = _publish_official_threads_item(
+            user_id,
+            access_token,
+            text,
+            reply_to_id=reply_to_id,
+            topic_tag=topic_tag,
+            image_url=None,
+            _allow_text_fallback=False,
+        )
+        fb["image_fallback_reason"] = last_err
+        return fb
+
+    return {"ok": False, "method": "official_api", "media_type": media_type, "step": "publish_retry_exhausted", "error": last_err}
 
 
-def post_to_threads(post_text: str, reply_text: str = None, topic_tag: str = None) -> dict:
+def post_to_threads(post_text: str, reply_text: str = None, topic_tag: str = None, image_url: str = None) -> dict:
     """
-    Meta公式Threads API（方式A：本投稿[URLなし＋topic_tag]＋自動リプライ[URLあり]の2連ツリー投稿）
+    Meta公式Threads API（方式A：図解画像＋URLなしフック＋topic_tag ＋ 自動リプライ[URLあり]の2連ツリー投稿）
     またはブラウザセッションCookie API（方式B）でThreadsへ投稿
     """
     access_token = os.getenv("THREADS_ACCESS_TOKEN", "").strip()
@@ -420,7 +470,13 @@ def post_to_threads(post_text: str, reply_text: str = None, topic_tag: str = Non
     # 方式A: Meta公式 Threads Publishing API
     if access_token and user_id:
         try:
-            main_res = _publish_official_threads_item(user_id, access_token, post_text, topic_tag=topic_tag)
+            main_res = _publish_official_threads_item(
+                user_id,
+                access_token,
+                post_text,
+                topic_tag=topic_tag,
+                image_url=image_url,
+            )
             if not main_res.get("ok"):
                 return main_res
 
@@ -593,18 +649,22 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
         if item["slug"] in published_log:
             continue
         t_tag = _select_threads_topic_tag(item["slug"])
-        res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag)
+        local_card = os.path.join(ROOT_DIR, "docs", "cards", f"{item['slug']}.png")
+        img_url = f"{APP_URL}cards/{item['slug']}.png" if os.path.exists(local_card) else None
+        res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag, image_url=img_url)
         results.append({"slug": item["slug"], "topic_tag": t_tag, **res})
         if res.get("ok"):
             published_log[item["slug"]] = {
                 "published_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "method": res.get("method"),
+                "media_type": res.get("media_type", "TEXT"),
+                "image_url": res.get("image_url"),
                 "post_id": res.get("post_id"),
                 "permalink": res.get("permalink"),
                 "reply_post_id": res.get("reply_post_id"),
                 "reply_permalink": res.get("reply_permalink"),
                 "topic_tag": t_tag,
-                "format": "2_step_tree_no_url_hook_with_topic_tag",
+                "format": "2_step_tree_image_card_with_topic_tag" if res.get("media_type") == "IMAGE" else "2_step_tree_no_url_hook_with_topic_tag",
                 "code": res.get("code"),
                 "title": item["title"],
             }
