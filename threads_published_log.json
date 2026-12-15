@@ -249,5 +249,19 @@
     "format": "2_step_tree_image_card_with_topic_tag",
     "code": null,
     "title": "Googleマップの星5口コミや通販レビューは本物？AIサクラ投稿を3秒で真贋判定"
+  },
+  "topic-internal-survey-ai": {
+    "published_at": "2026-12-15 22:54:09",
+    "method": "official_api",
+    "media_type": "IMAGE",
+    "image_url": "https://studyhelperproject.github.io/ai-minukikun/cards/topic-internal-survey-ai.png",
+    "post_id": "18113165183628588",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/Dg_JacsD27n",
+    "reply_post_id": "17928632070449083",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/Dg_JcMbjzeY",
+    "topic_tag": "ChatGPT",
+    "format": "2_step_tree_image_card_with_topic_tag",
+    "code": null,
+    "title": "マーケティング調査・クラウドワークスアンケート回答の「ChatGPTコピペ報酬稼ぎ」を除外する"
   }
 }
