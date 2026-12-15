@@ -221,5 +221,19 @@
     "format": "2_step_tree_image_card_with_topic_tag",
     "code": null,
     "title": "ネット通販の商品ページ・怪しいセールスLPが「AI生成翻訳＆量産詐欺サイト」か3秒判定"
+  },
+  "topic-fukugyou-scam": {
+    "published_at": "2026-12-15 07:53:53",
+    "method": "official_api",
+    "media_type": "IMAGE",
+    "image_url": "https://studyhelperproject.github.io/ai-minukikun/cards/topic-fukugyou-scam.png",
+    "post_id": "18181959925450751",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/Dg9iZErm_g_",
+    "reply_post_id": "18112094216203517",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/Dg9iav_myhz",
+    "topic_tag": "副業",
+    "format": "2_step_tree_image_card_with_topic_tag",
+    "code": null,
+    "title": "「スマホで簡単・タスク副業」のLINE誘導メッセージはAI詐欺！危険度を3秒で無料診断"
   }
 }
