@@ -305,5 +305,19 @@
     "format": "2_step_tree_no_url_hook_with_topic_tag",
     "code": null,
     "title": "Web小説や同人作品の「生成AI丸投げ執筆・文体トレース」を統計リズムから3秒で解析"
+  },
+  "topic-nursing-report-ai": {
+    "published_at": "2026-12-16 14:10:28",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "17932043847439373",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhAyR8eEUJ2",
+    "reply_post_id": "18126045293086223",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/DhAyThhkc5k",
+    "topic_tag": "就活",
+    "format": "2_step_tree_no_url_hook_with_topic_tag",
+    "code": null,
+    "title": "看護・医療・福祉分野の実習記録＆症例レポートが「AIコピペ」と判定されないための事前監査"
   }
 }
