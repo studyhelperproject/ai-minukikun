@@ -319,5 +319,19 @@
     "format": "2_step_tree_no_url_hook_with_topic_tag",
     "code": null,
     "title": "看護・医療・福祉分野の実習記録＆症例レポートが「AIコピペ」と判定されないための事前監査"
+  },
+  "topic-pr-outsourcing-check": {
+    "published_at": "2026-12-16 20:00:24",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18118732559332658",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhBaVjum_fW",
+    "reply_post_id": "18040485920668603",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/DhBaWqCGzbC",
+    "topic_tag": "Webライター",
+    "format": "2_step_tree_no_url_hook_with_topic_tag",
+    "code": null,
+    "title": "プレスリリース・自社メディア広報記事の外部委託、「AI一括生成」によるブランド毀損を防ぐ"
   }
 }
