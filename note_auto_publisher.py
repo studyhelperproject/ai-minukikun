@@ -1,5 +1,6 @@
 import json
 import os
+import random
 import time
 import urllib.parse
 import uuid
@@ -36,19 +37,14 @@ RECOMMENDED_HASHTAGS = [
     "#AI見抜きくん",
 ]
 
-# 能動的エンゲージメント（スキ回り）対象キーワード群（Threads・越境EC・翻訳含む19タグ体制）
+# 能動的エンゲージメント（スキ回り）対象キーワード群（実需ユーザー純度の高い15タグ）
 OUTREACH_SEARCH_QUERIES = [
-    "#Threads",
-    "#越境EC",
-    "#中国輸入",
-    "#翻訳",
+    "#クラウドワークス",
+    "#Webライター",
+    "#ランサーズ",
+    "#外注",
     "#YouTube台本",
     "#動画編集",
-    "#シナリオライター",
-    "#クラウドワークス",
-    "#ランサーズ",
-    "#Webライター",
-    "#外注",
     "#SEO記事",
     "#就活",
     "#ガクチカ",
@@ -57,7 +53,10 @@ OUTREACH_SEARCH_QUERIES = [
     "#婚活",
     "#大学レポート",
     "#小論文",
+    "#メルカリ",
 ]
+
+SPAM_OUTREACH_KEYWORDS = ("競艇", "競馬", "競輪", "パチンコ", "スロット", "オンラインカジノ", "予想AI", "日給", "爆益")
 
 TOP_HYBRID_UPGRADE_SLUGS = [
     "topic-gakuchika-es",
@@ -751,11 +750,15 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
     }
 
     liked_now = []
-    for tag in OUTREACH_SEARCH_QUERIES:
+    # 毎回タグ順序をシャッフルし、1タグ最大1件ずつ多様な実需ジャンルへ分散アプローチする
+    rotated_tags = list(OUTREACH_SEARCH_QUERIES)
+    random.shuffle(rotated_tags)
+
+    for tag in rotated_tags:
         if len(liked_now) >= max_likes_per_run:
             break
         q_enc = urllib.parse.quote(tag)
-        search_url = f"https://note.com/api/v3/searches?context=note&q={q_enc}&size=5&start=0&sort=new"
+        search_url = f"https://note.com/api/v3/searches?context=note&q={q_enc}&size=8&start=0&sort=new"
         try:
             r = requests.get(search_url, cookies=cookies, headers=headers, timeout=10)
             if r.status_code != 200:
@@ -764,7 +767,10 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
             for n in notes:
                 n_key = n.get("key")
                 u_name = (n.get("user") or {}).get("urlname", "")
+                n_title = n.get("name", "") or ""
                 if not n_key or u_name == "safe_swift4998" or n_key in engaged or n.get("is_liked"):
+                    continue
+                if any(bad in n_title or bad in u_name for bad in SPAM_OUTREACH_KEYWORDS):
                     continue
                 r_like = requests.post(
                     f"https://note.com/api/v3/notes/{n_key}/likes",
@@ -781,8 +787,7 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
                     }
                     liked_now.append({"key": n_key, "query": tag, "user": u_name})
                     time.sleep(1.5)
-                    if len(liked_now) >= max_likes_per_run:
-                        break
+                    break  # 1タグ1件で次のジャンルへ移動し多様性を確保
         except Exception:
             continue
 

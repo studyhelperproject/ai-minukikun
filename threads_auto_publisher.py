@@ -231,11 +231,12 @@ def _build_threads_pair_for_topic(topic: dict) -> tuple:
     else:
         point3 = checklist[2] if len(checklist) > 2 else ""
         main_txt = (
-            f"【保存版】{h1[:44]}の『3秒見抜きチェックリスト』📌\n\n"
-            f"✅ {point1[:90]}\n"
-            + (f"✅ {point2[:80]}\n" if point2 else "")
-            + (f"✅ {point3[:75]}\n" if point3 else "")
-            + "\n1つでも当てはまったらAI生成・テンプレのサイン。見返せるよう保存（いいね）推奨✍️\n"
+            f"これ地味に怖いんですが、最近の「{h1[:42]}」まわりの文章ってパッと見じゃ人間かChatGPTか分からなくなってますよね…。\n\n"
+            "見分ける時の一番確実なサインがこの3つ👇\n"
+            f"① {point1[:85]}\n"
+            + (f"② {point2[:75]}\n" if point2 else "")
+            + (f"③ {point3[:70]}\n" if point3 else "")
+            + "\nあとで見返して見抜けるように保存（いいね）推奨✍️\n"
             + "（※無料3秒チェッカー＆差し戻しテンプレはリプ欄👇）"
         )
         reply_txt = (
@@ -619,7 +620,7 @@ def fetch_threads_live_insights() -> dict:
     }
 
 
-def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None) -> dict:
+def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None, use_image_card: bool = False) -> dict:
     queue = generate_threads_post_queue(topics=topics)
 
     published_log = {}
@@ -650,7 +651,7 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
             continue
         t_tag = _select_threads_topic_tag(item["slug"])
         local_card = os.path.join(ROOT_DIR, "docs", "cards", f"{item['slug']}.png")
-        img_url = f"{APP_URL}cards/{item['slug']}.png" if os.path.exists(local_card) else None
+        img_url = f"{APP_URL}cards/{item['slug']}.png" if (use_image_card and os.path.exists(local_card)) else None
         res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag, image_url=img_url)
         results.append({"slug": item["slug"], "topic_tag": t_tag, **res})
         if res.get("ok"):

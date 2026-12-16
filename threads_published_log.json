@@ -263,5 +263,19 @@
     "format": "2_step_tree_image_card_with_topic_tag",
     "code": null,
     "title": "マーケティング調査・クラウドワークスアンケート回答の「ChatGPTコピペ報酬稼ぎ」を除外する"
+  },
+  "topic-medical-blog": {
+    "published_at": "2026-12-16 11:03:23",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18107013992413734",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/Dg_fE-VANwA",
+    "reply_post_id": "18295108063292052",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/Dg_fGcagAwV",
+    "topic_tag": "ChatGPT",
+    "format": "2_step_tree_no_url_hook_with_topic_tag",
+    "code": null,
+    "title": "美容・医療・士業メディアの外注記事、「ChatGPT丸投げ」によるYMYL順位下落リスクを検収前に阻止"
   }
 }
