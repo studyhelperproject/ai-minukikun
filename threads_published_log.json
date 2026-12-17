@@ -333,5 +333,19 @@
     "format": "2_step_tree_no_url_hook_with_topic_tag",
     "code": null,
     "title": "プレスリリース・自社メディア広報記事の外部委託、「AI一括生成」によるブランド毀損を防ぐ"
+  },
+  "debate-matching-01": {
+    "published_at": "2026-12-17 11:04:05",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18586783009074126",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhCD8gzj9Zs",
+    "reply_post_id": "18160774012530956",
+    "reply_permalink": "https://www.threads.com/@studyhelperproject/post/DhCD-Hdj9dO",
+    "topic_tag": "マッチングアプリ",
+    "format": "2_step_tree_no_url_hook_with_topic_tag",
+    "code": null,
+    "title": "【議論】マッチングアプリ2通目で即LINE誘導＋丁寧すぎる敬語はブロックする？"
   }
 }

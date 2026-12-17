@@ -801,7 +801,7 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
     }
 
 
-def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int = 5) -> dict:
+def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int = 8) -> dict:
     packages = generate_local_note_packages()
     cookies = get_note_cookies_via_api_or_env()
 
@@ -885,5 +885,5 @@ def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int
 
 
 if __name__ == "__main__":
-    out = run_note_auto_syndication(max_posts_per_run=1, max_likes_per_run=5)
+    out = run_note_auto_syndication(max_posts_per_run=1, max_likes_per_run=8)
     print(json.dumps(out, ensure_ascii=False, indent=2))

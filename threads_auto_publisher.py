@@ -249,8 +249,252 @@ def _build_threads_pair_for_topic(topic: dict) -> tuple:
     return main_txt[:495], reply_txt[:495]
 
 
+DEBATE_THREADS_POSTS = [
+    {
+        "slug": "debate-matching-01",
+        "title": "【議論】マッチングアプリ2通目で即LINE誘導＋丁寧すぎる敬語はブロックする？",
+        "topic_tag": "マッチングアプリ",
+        "text": (
+            "マッチングアプリで知り合った人から、まだ2往復目なのに\n"
+            "「普段アプリ開かないのでLINEに移動しませんか？」\n"
+            "と丁寧すぎる長文敬語が来たら、正直どうしますか？\n\n"
+            "A：様子見でLINEを教える\n"
+            "B：AI業者・投資詐欺を疑って即ブロックする\n\n"
+            "※同じ相手の文章が「AIスクリプト」か3秒で判定できるツールはリプ欄に置きました👇"
+        ),
+        "reply_text": (
+            f"無料・登録不要でメッセージのAI業者確率を3秒判定できます👇\n{APP_URL}?tab=messenger&sample=scam_dm\n\n"
+            "※角を立てずに業者か本物か見極めるカマかけ返信テンプレ集：\n"
+            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nbb1854050855\n"
+            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-pairs-line.html",
+    },
+    {
+        "slug": "debate-writer-01",
+        "title": "【議論】外注ライターの納品記事がWord保存回数1回＆ChatGPT臭い時、全額差し戻す？",
+        "topic_tag": "Webライター",
+        "text": (
+            "Web記事を発注して納品されたWordファイルのプロパティを見たら「編集保存回数：1回」で、文末もChatGPT丸出しの「〜が不可欠です」「総じて〜」だらけだった時、どう対応しますか？\n\n"
+            "A：お金を払って自分で全部書き直す\n"
+            "B：客観的な証拠を出して修正・キャンセル交渉する\n\n"
+            "※Word編集1回の証拠とAI判定を一撃で出せる無料チェッカーはリプ欄👇"
+        ),
+        "reply_text": (
+            f"Word(.docx)の保存回数1回検知＆AI文体監査（ブラウザ内完結・情報漏洩ゼロ）👇\n{APP_URL}?tab=document&sample=cw_article\n\n"
+            "※外注先が言い逃れできない検収差し戻し＆返金交渉テンプレ集：\n"
+            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n"
+            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-lancers-seo.html",
+    },
+    {
+        "slug": "debate-mercari-01",
+        "title": "【議論】メルカリで「実物写真を追加してください」と聞いて無反応なら無在庫確定？",
+        "topic_tag": "メルカリ",
+        "text": (
+            "メルカリで商品説明が明らかにAIテンプレ文（具体的な傷や購入時期の記載ゼロ）の出品者に対して「別角度の実物写真見せてください」とコメントしたら無言スルーされた件。\n\n"
+            "これって無在庫転売・詐欺出品と見てスルーが正解ですか？皆さんはこういう出品どう見分けてます？\n\n"
+            "※出品文AI度＆画像EXIF/ELAを3秒で調べるツールはリプ欄👇"
+        ),
+        "reply_text": (
+            f"出品画像のスマホ撮影EXIF有無・AI生成ヒートマップ（ELA）解析ツール👇\n{APP_URL}?tab=photo_report\n\n"
+            "※無在庫業者を一撃で炙り出す確認コメントテンプレ集：\n"
+            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/n17eb8de71055\n"
+            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-mercari-description.html",
+    },
+    {
+        "slug": "debate-matching-02",
+        "title": "婚活アプリのプロフィール文がChatGPT代筆だったら会う前にナシ？",
+        "topic_tag": "マッチングアプリ",
+        "text": (
+            "婚活アプリでやり取りしてる相手、自己紹介文はめちゃくちゃ論理的で誠実なのに、メッセージだけ急に砕けすぎて別人の日本語になる現象に遭遇した人います？\n\n"
+            "AIでプロフや初回挨拶だけ綺麗に代筆してもらうのってアリ派？ナシ派？\n\n"
+            "（※「普段の会話」と「長文プロフ」が同一人物か文体指紋で照合できるツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"2つの文章の漢字率・文長リズムから「本人作かAI代筆か」を3秒監査👇\n{APP_URL}?tab=stylometry&sample=stylometry_case\n\n"
+            "※婚活AI代筆見極めガイド＆ワンコインパス(¥500)：\n"
+            "https://note.com/safe_swift4998/n/n0a3584f77250"
+        ),
+        "target_url": f"{APP_URL}topic-konkatsu-profile.html",
+    },
+    {
+        "slug": "debate-writer-02",
+        "title": "YouTube台本外注でAI生成を少し言い換えただけの納品は契約違反？",
+        "topic_tag": "Webライター",
+        "text": (
+            "YouTube解説動画の台本外注で「ChatGPTの出力を語尾だけ変えて納品してくるライター」が急増してるけど、発注者側からするとこれってアウトですか？セーフですか？\n\n"
+            "視聴維持率ガタ落ちするし重複判定リスクもあるから、納品前の文体チェックが必須になってきてる…\n\n"
+            "（※応募時チャットと納品台本のズレを数値化するツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"応募文面と納品台本の文体乖離を数値化する無料チェッカー👇\n{APP_URL}?tab=stylometry&sample=stylometry_case\n\n"
+            "※YouTube台本AI丸投げの差し戻しテンプレ(¥500)：\n"
+            "https://note.com/safe_swift4998/n/n53dc9f139953"
+        ),
+        "target_url": f"{APP_URL}topic-youtube-script.html",
+    },
+    {
+        "slug": "debate-jobhunt-01",
+        "title": "就活ESのガクチカにChatGPT使うのって人事は実際どこまでバレてる？",
+        "topic_tag": "就活",
+        "text": (
+            "就活のESやガクチカ作成、生成AIを使う学生が当たり前になってきたけど、人事側もAI検知チェックを入れ始めてるの知ってますか？\n\n"
+            "「まず第一に」「再現性を持って貢献」が入ってると即AI判定されるらしいけど、添削レベルならアリ？丸投げは絶対落ちる？\n\n"
+            "（※提出前に自分のESのAI疑惑％を調べる無料チェッカーはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"提出前にES・ガクチカのAI疑惑スコアと危険箇所をセルフチェック（外部保存ゼロ）👇\n{APP_URL}?tab=stylometry&sample=ai_es\n\n"
+            "※AIっぽさを消すリライト法則＆面接深掘り対策(¥500)：\n"
+            "https://note.com/safe_swift4998/n/nfc9a0752197f"
+        ),
+        "target_url": f"{APP_URL}topic-gakuchika-es.html",
+    },
+    {
+        "slug": "debate-matching-03",
+        "title": "アプリの初回メッセージで褒めちぎり＋不思議な縁を感じるは業者確定？",
+        "topic_tag": "マッチングアプリ",
+        "text": (
+            "「プロフィールを拝見して、とても誠実で素敵な方だなと思いました😊 価値観に不思議な縁を感じます」\n\n"
+            "こういう映画の翻訳みたいな綺麗な日本語が初回メッセで飛んできたら、100%ロマンス詐欺かAI自動返信ボットだと思って身構えますよね…？\n\n"
+            "（※詐欺スクリプト警戒度を3秒で判定できるツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"LINE誘導・ロマンス詐欺スクリプト危険度(%)をブラウザ内で3秒判定👇\n{APP_URL}?tab=messenger&sample=scam_dm\n\n"
+            f"👑 撃退・見極めテンプレ集(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-sns-romance.html",
+    },
+    {
+        "slug": "debate-writer-03",
+        "title": "記事単価1円以下で「ChatGPT禁止」って発注側が言うのは無理がある？",
+        "topic_tag": "Webライター",
+        "text": (
+            "クラウドソーシング界隈でよく見る議論：\n"
+            "文字単価0.5円以下の案件で「ChatGPT丸投げ禁止・リサーチ必須」と求めるのは発注側のわがまま？それとも規約違反のコピペ納品をするライターが悪い？\n\n"
+            "どちらの意見も多いですが、検収トラブルを減らす客観的な判断基準についてリプ欄に置いてます👇"
+        ),
+        "reply_text": (
+            f"発注者・ライター双方が客観スコアで品質確認できるゼロトラスト監査ツール👇\n{APP_URL}?tab=document&sample=cw_article\n\n"
+            "🪙 外注検収・品質合意用テンプレート(¥500)：\n"
+            "https://note.com/safe_swift4998/n/nc01f29891fed"
+        ),
+        "target_url": f"{APP_URL}lp-crowdworks.html",
+    },
+    {
+        "slug": "debate-jobhunt-02",
+        "title": "大学の課題レポート、AI使用が教授にバレる決定的な瞬間っていつ？",
+        "topic_tag": "就活",
+        "text": (
+            "大学の期末レポートで「ChatGPTで書いた学生」が教授に一発でバレる一番の理由、文章の内容じゃなくて『Wordファイルの編集履歴（保存1回）』と『普段のリアクションペーパーとの文体差』らしい。\n\n"
+            "正直、AIチェックって大学側やりすぎだと思う？それとも当然？\n\n"
+            "（※自分のレポートがAI判定されないか事前チェックする無料ツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"提出前にWord(.docx)保存回数とAI判定率をローカルチェック（外部送信なし）👇\n{APP_URL}?tab=document&sample=ai_es\n\n"
+            f"👑 人間味リライト7大法則＆全機能解除パス(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-univ-report.html",
+    },
+    {
+        "slug": "debate-matching-04",
+        "title": "美女アイコンのSNS DM「投資や暗号資産に興味ありますか？」のAI確率",
+        "topic_tag": "マッチングアプリ",
+        "text": (
+            "Xやインスタで雰囲気イケメン・美女アイコンから「こんにちは！普段のお仕事は何をされていますか？😊」とDMが来た時、画像と文面の両方をフォレンジック解析にかけると9割以上が「EXIF欠損のAI生成画像＋ChatGPT自動文面」になる。\n\n"
+            "皆さんは最近こういうAIアカウントのDMどれくらい届きます？\n\n"
+            "（※アイコン画像のELA実写/AI解析ツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"相手のアイコン画像をアップロードしてAI生成ヒートマップ(ELA)を見る👇\n{APP_URL}?tab=photo_report\n\n"
+            f"👑 投資・ロマンス詐欺撃退テンプレ集(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-instagram-invest-dm.html",
+    },
+    {
+        "slug": "debate-writer-04",
+        "title": "SEOメディアのAI記事大量投下ってGoogle検索順位にまだ効く？落ちる？",
+        "topic_tag": "Webライター",
+        "text": (
+            "自社メディアを運営してる方に聞きたい：\n"
+            "「ChatGPTで作った記事を無修正で大量公開」するのと、「ライターの一次体験入り記事だけを厳選公開」するの、最近のGoogleアップデート後の順位推移ってどうですか？\n\n"
+            "AIコピペ記事でドメイン評価落とさないための事前検収ツールをリプ欄に置いておきます👇"
+        ),
+        "reply_text": (
+            f"公開前に納品記事の「バースト性（文長揺らぎCV）」とAI率を監査👇\n{APP_URL}?tab=stylometry&sample=cw_article\n\n"
+            "🪙 SEO外注監査用ワンコインパス(¥500)：\n"
+            "https://note.com/safe_swift4998/n/nc01f29891fed"
+        ),
+        "target_url": f"{APP_URL}topic-seo-agency-audit.html",
+    },
+    {
+        "slug": "debate-mercari-02",
+        "title": "フリマ出品のAI自動生成説明文機能って買う側からすると正直ありがたい？邪魔？",
+        "topic_tag": "メルカリ",
+        "text": (
+            "フリマアプリの「AIが商品説明文を自動作成してくれる機能」、出品者には便利だけど買う側からすると『使用感や傷のリアルな記載が一切ない綺麗なテンプレ文』ばかりになって余計買いにくくないですか？\n\n"
+            "AI出品テンプレと悪質無在庫業者を見分けるチェックリスト＆画像診断ツールはリプ欄👇"
+        ),
+        "reply_text": (
+            f"出品画像の圧縮誤差(ELA)＆商品説明AI度チェックツール👇\n{APP_URL}?tab=photo_report\n\n"
+            f"👑 無在庫見極め確認コメントテンプレ集(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}lp-mercari.html",
+    },
+    {
+        "slug": "debate-matching-05",
+        "title": "「叔父がアナリストで暗号資産の配当が…」が1発でアウトだと分かる理由",
+        "topic_tag": "マッチングアプリ",
+        "text": (
+            "ロマンス詐欺アカウントのテンプレで「実は叔父が金融アナリストで」「AI配当の資産運用レクチャーを受けていて」が何年も使われ続けてるの、なぜ変えないんだろう？\n\n"
+            "ChatGPTで文面だけ毎回収めても、誘導ワードのパターンは隠せないんですよね…\n\n"
+            "（※怪しい長文DMの業者スコアを3秒判定できるツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"詐欺誘導スクリプト警戒度チェッカー（登録不要・端末内解析）👇\n{APP_URL}?tab=messenger&sample=scam_dm\n\n"
+            "🪙 マッチングアプリ業者対策ガイド(¥500)：\n"
+            "https://note.com/safe_swift4998/n/nbb1854050855"
+        ),
+        "target_url": f"{APP_URL}lp-matching.html",
+    },
+    {
+        "slug": "debate-writer-05",
+        "title": "部下の「日報・週報」が毎日ChatGPT出力だったら上司として指摘する？スルーする？",
+        "topic_tag": "Webライター",
+        "text": (
+            "新人や部下から提出される日報・研修レポートが、毎日『本日の業務を通じて課題の可視化が不可欠であると再認識いたしました』みたいに完全ChatGPT出力だったら、上司として注意しますか？効率化と割り切りますか？\n\n"
+            "（普段のチャット文とレポートの文体乖離を比較できる無料ツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"普段のSlack/LINE文と提出日報の文体乖離(AI代筆率)を比較👇\n{APP_URL}?tab=stylometry&sample=stylometry_case\n\n"
+            f"👑 全機能アンロックパス(¥980)：{MAIN_PAID_NOTE_URL}"
+        ),
+        "target_url": f"{APP_URL}topic-daily-report.html",
+    },
+    {
+        "slug": "debate-jobhunt-03",
+        "title": "推薦入試・奨学金エッセイの「AI代筆疑惑」、自分で書いたのに誤検知されない対策",
+        "topic_tag": "就活",
+        "text": (
+            "自分の言葉で一生懸命書いたのに、文章が真面目で整いすぎてるせいでAIチェッカーに『AI確率80%』と誤判定される悲劇が起きてるの知ってました？\n\n"
+            "一文の長さに緩急（短い文と長い文のミックス）をつけるだけでAI誤検知は劇的に減ります。\n\n"
+            "（※提出前に『AI誤検知リスク』を無料テストできるツールはリプ欄👇）"
+        ),
+        "reply_text": (
+            f"提出前の文章の「文長揺らぎ(CV)」とAI判定スコアをセルフチェック👇\n{APP_URL}?tab=stylometry&sample=ai_es\n\n"
+            "🪙 誤検知回避リライト解説＆チェックパス(¥500)：\n"
+            "https://note.com/safe_swift4998/n/n0d8acbad0e15"
+        ),
+        "target_url": f"{APP_URL}topic-scholarship-essay.html",
+    },
+]
+
+
 def generate_threads_post_queue(topics: list = None) -> list:
-    """全SEOトピックのThreads 2連ツリー投稿キュー（500文字以内）をCVR優先順で生成し threads_posts_ready.json に保存"""
+    """全SEOトピック42本＋二択議論型15本＝計57本のThreads 2連ツリー投稿キューを生成"""
     if topics is None:
         topics = list(seo.SEO_TOPICS)
         if len(topics) <= 20:
@@ -271,22 +515,45 @@ def generate_threads_post_queue(topics: list = None) -> list:
 
     ordered_topics = sorted(topics, key=_priority_key)
 
-    queue = []
-    for idx, t in enumerate(ordered_topics, 1):
+    base_queue = []
+    for t in ordered_topics:
         slug_base = t["slug"].replace(".html", "")
         main_text, reply_text = _build_threads_pair_for_topic(t)
-        queue.append(
+        base_queue.append(
             {
-                "index": idx,
                 "slug": slug_base,
                 "title": t.get("h1", ""),
+                "topic_tag": _select_threads_topic_tag(slug_base),
                 "char_count": len(main_text),
-                "text": main_text,
-                "reply_text": reply_text,
+                "text": main_text[:495],
+                "reply_text": reply_text[:495],
                 "target_url": f"{APP_URL}{t['slug']}",
                 "checkout_url": MAIN_PAID_NOTE_URL,
             }
         )
+
+    debate_items = []
+    for d in DEBATE_THREADS_POSTS:
+        txt = d["text"][:495]
+        rtxt = d["reply_text"][:495]
+        debate_items.append(
+            {
+                "slug": d["slug"],
+                "title": d["title"],
+                "topic_tag": d["topic_tag"],
+                "char_count": len(txt),
+                "text": txt,
+                "reply_text": rtxt,
+                "target_url": d["target_url"],
+                "checkout_url": MAIN_PAID_NOTE_URL,
+            }
+        )
+
+    # 先頭3本の議論型を最優先枠へ差し込み、残り12本を後ろへ連結（計57本）
+    combined = debate_items[:3] + base_queue + debate_items[3:]
+    queue = []
+    for idx, entry in enumerate(combined, 1):
+        queue.append({"index": idx, **entry})
 
     with open(THREADS_QUEUE_PATH, "w", encoding="utf-8") as f:
         json.dump(queue, f, ensure_ascii=False, indent=2)
@@ -649,7 +916,7 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
     for item in queue:
         if item["slug"] in published_log:
             continue
-        t_tag = _select_threads_topic_tag(item["slug"])
+        t_tag = item.get("topic_tag") or _select_threads_topic_tag(item["slug"])
         local_card = os.path.join(ROOT_DIR, "docs", "cards", f"{item['slug']}.png")
         img_url = f"{APP_URL}cards/{item['slug']}.png" if (use_image_card and os.path.exists(local_card)) else None
         res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag, image_url=img_url)
