@@ -1,7 +1,7 @@
 import json
 import os
 import time
-from datetime import datetime
+from datetime import datetime, timedelta, timezone
 
 import requests
 from dotenv import load_dotenv
@@ -249,6 +249,100 @@ def _build_threads_pair_for_topic(topic: dict) -> tuple:
     return main_txt[:495], reply_txt[:495]
 
 
+INSIGHT_THREADS_POSTS = [
+    {
+        "slug": "insight-writer-01",
+        "title": "外注SEO記事のWordプロパティを見たら編集保存回数1回だった話",
+        "topic_tag": "Webライター",
+        "text": (
+            "以前、単価高めのSEO記事を外注した時、文章が妙に綺麗すぎて違和感があり、納品されたWordファイル（.docx）のプロパティを確認したら「編集時間：1分／保存回数：1回」だったことがあります。\n\n"
+            "人間が構成を練って調べながら書けば保存や修正が何度も走るし、1文の長さにも短い文と長い文の波が出ます。逆にAI出力の一括コピペは、全段落が40〜60字前後で均一になりがちです。\n\n"
+            "納品物を感覚で疑うのではなく、文長のばらつきとファイルメタデータの数値を検収基準に入れるようになってから、お互い感情的にならずに品質トラブルがゼロになりました。"
+        ),
+        "reply_text": (
+            "記事執筆や外注検収の際に、Word(.docx)の保存回数と文長リズムをブラウザ内だけで数値確認できるツールを公開しています。\n"
+            f"{APP_URL}?tab=document&sample=cw_article"
+        ),
+        "target_url": f"{APP_URL}topic-lancers-seo.html",
+    },
+    {
+        "slug": "insight-mercari-01",
+        "title": "フリマのAI説明文と無在庫・拾い画の見分け方メモ",
+        "topic_tag": "メルカリ",
+        "text": (
+            "最近フリマアプリを見ていて感じるのが、「洗練されたデザインで様々なシーンに〜」のようなAI生成そのままの説明文と、ネット上の宣材画像を少しトリミングしただけの出品が増えたこと。\n\n"
+            "実物が手元にある個人出品者なら、スレや購入時期、保管環境など生活感のある固有情報が一文だけでも入ります。逆に固有情報がゼロで画像にもスマホ撮影のEXIF情報が残っていない出品は、無在庫転売のパターンがかなり多いです。\n\n"
+            "購入前に「テキストの固有情報」と「実写画像かどうか」の2点を見るだけでもハズレ取引は大きく減らせます。"
+        ),
+        "reply_text": (
+            "出品画像のEXIF情報有無や圧縮誤差(ELA)、説明文のAI定型パターンをローカル解析で確認できるツールはこちらにまとめています。\n"
+            f"{APP_URL}?tab=photo_report"
+        ),
+        "target_url": f"{APP_URL}topic-mercari-description.html",
+    },
+    {
+        "slug": "insight-jobhunt-01",
+        "title": "自作のESや実習レポートがAI誤検知されやすくなる文章の共通点",
+        "topic_tag": "就活",
+        "text": (
+            "就活のESや看護・大学の実習レポートで、自分の頭で書いた文章なのにAIチェックに引っかかってしまうケースを何件か見ました。\n\n"
+            "共通しているのは、丁寧さを意識するあまり「まず第一に」「〜が不可欠です」「総じて〜」といった接続詞や、同じくらいの長さの文が連続していること。文章の「緩急（短い結論の文と具体例の長い文の差）」が少ないと、統計判定上はAIと区別がつかなくなります。\n\n"
+            "提出前に1度、自分の文章の文長バランスを客観数値で見ておくと、誤解されるリスクをかなり防げます。"
+        ),
+        "reply_text": (
+            "ESやレポートを外部サーバーに送らず、ブラウザ内だけで文長バラつき（Burstiness）とAI疑惑スコアを事前確認できるツールを置いています。\n"
+            f"{APP_URL}?tab=stylometry&sample=ai_es"
+        ),
+        "target_url": f"{APP_URL}topic-nursing-report-ai.html",
+    },
+    {
+        "slug": "insight-matching-01",
+        "title": "マッチングアプリで即LINE誘導してくる丁寧すぎる長文の正体",
+        "topic_tag": "マッチングアプリ",
+        "text": (
+            "マッチングアプリで知り合って2〜3通目で「普段アプリをあまり見ないのでLINEで話しませんか？」と来る相手、人間だと思ってやり取りしていたら実はLLMを使った自動応答スクリプトだった例がかなり増えています。\n\n"
+            "見分けるポイントはプロフィールの丁寧さではなく、短文のやり取りと長文の挨拶で「漢字の比率」や「句読点の打ち方」が別人のように乖離しているかどうか。\n\n"
+            "少しでも翻訳調や不自然な敬語の均質さを感じたら、個人情報を渡す前に一度冷静に文体の違和感を確認するのが安全です。"
+        ),
+        "reply_text": (
+            "不審なDM・メッセージの業者スクリプト傾向や文体乖離を端末内のみで判定できる無料チェッカーを公開しています。\n"
+            f"{APP_URL}?tab=messenger&sample=scam_dm"
+        ),
+        "target_url": f"{APP_URL}topic-pairs-line.html",
+    },
+    {
+        "slug": "insight-kindle-01",
+        "title": "Kindle出版のAI丸投げ外注で著作権・アカウント停止リスクを避ける基準",
+        "topic_tag": "Webライター",
+        "text": (
+            "Kindle（KDP）向けの電子書籍執筆を外注する際、最近はChatGPTに章立てごと書かせてほぼ無修正で納品してくるケースが珍しくありません。\n\n"
+            "一見すると日本語が破綻していないため検収を通してしまいがちですが、読者レビューで「内容が薄くAIっぽい」と低評価が集中したり、プラットフォーム側の品質審査に抵触する原因になります。\n\n"
+            "最初のやり取りの短文メッセージと納品原稿の「文体指紋（漢字率・語尾パターン）」を比較すると、本人執筆か丸投げかが数字ではっきり分かれます。"
+        ),
+        "reply_text": (
+            "応募チャット文と納品原稿の2つを並べて、漢字率や文体リズムの一致度をローカル判定できるツールを公開しています。\n"
+            f"{APP_URL}?tab=stylometry&sample=stylometry_case"
+        ),
+        "target_url": f"{APP_URL}topic-kindle-kdp-book.html",
+    },
+    {
+        "slug": "insight-youtube-01",
+        "title": "YouTube解説台本の外注で視聴維持率が落ちる「AI構文」の特徴",
+        "topic_tag": "動画編集",
+        "text": (
+            "YouTubeの解説動画やショート動画の台本外注で、納品された台本をそのまま音声化して投稿したら視聴維持率が大きく落ちた、という相談をよく見かけます。\n\n"
+            "原因を調べると、セリフのテンポが一定で口語特有のタメや言い換えがなく、「さらに注目すべき点として〜」「このように〜が重要です」と論文調のLLM構文が並んでいることが多いです。\n\n"
+            "収録・編集に入る前のテキスト段階で「口語リズムの揺らぎ」があるかチェックするだけで、作り直しの手戻りを大幅に減らせます。"
+        ),
+        "reply_text": (
+            "YouTube台本や記事テキストのAI構文率・口語リズムの揺らぎをブラウザ内で確認できるツールを公開しています。\n"
+            f"{APP_URL}?tab=stylometry&sample=stylometry_case"
+        ),
+        "target_url": f"{APP_URL}topic-youtube-script.html",
+    },
+]
+
+
 DEBATE_THREADS_POSTS = [
     {
         "slug": "debate-matching-01",
@@ -263,10 +357,8 @@ DEBATE_THREADS_POSTS = [
             "※同じ相手の文章が「AIスクリプト」か3秒で判定できるツールはリプ欄に置きました👇"
         ),
         "reply_text": (
-            f"無料・登録不要でメッセージのAI業者確率を3秒判定できます👇\n{APP_URL}?tab=messenger&sample=scam_dm\n\n"
-            "※角を立てずに業者か本物か見極めるカマかけ返信テンプレ集：\n"
-            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nbb1854050855\n"
-            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
+            "無料・登録不要でメッセージのAI業者確率をブラウザ内のみで3秒判定できます👇\n"
+            f"{APP_URL}?tab=messenger&sample=scam_dm"
         ),
         "target_url": f"{APP_URL}topic-pairs-line.html",
     },
@@ -281,10 +373,8 @@ DEBATE_THREADS_POSTS = [
             "※Word編集1回の証拠とAI判定を一撃で出せる無料チェッカーはリプ欄👇"
         ),
         "reply_text": (
-            f"Word(.docx)の保存回数1回検知＆AI文体監査（ブラウザ内完結・情報漏洩ゼロ）👇\n{APP_URL}?tab=document&sample=cw_article\n\n"
-            "※外注先が言い逃れできない検収差し戻し＆返金交渉テンプレ集：\n"
-            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n"
-            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
+            "Word(.docx)の保存回数1回検知＆AI文体監査（ブラウザ内完結・情報漏洩ゼロ）👇\n"
+            f"{APP_URL}?tab=document&sample=cw_article"
         ),
         "target_url": f"{APP_URL}topic-lancers-seo.html",
     },
@@ -298,10 +388,8 @@ DEBATE_THREADS_POSTS = [
             "※出品文AI度＆画像EXIF/ELAを3秒で調べるツールはリプ欄👇"
         ),
         "reply_text": (
-            f"出品画像のスマホ撮影EXIF有無・AI生成ヒートマップ（ELA）解析ツール👇\n{APP_URL}?tab=photo_report\n\n"
-            "※無在庫業者を一撃で炙り出す確認コメントテンプレ集：\n"
-            "🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/n17eb8de71055\n"
-            f"👑 総合パス(¥980)：{MAIN_PAID_NOTE_URL}"
+            "出品画像のスマホ撮影EXIF有無・AI生成ヒートマップ（ELA）解析ツール👇\n"
+            f"{APP_URL}?tab=photo_report"
         ),
         "target_url": f"{APP_URL}topic-mercari-description.html",
     },
@@ -315,9 +403,8 @@ DEBATE_THREADS_POSTS = [
             "（※「普段の会話」と「長文プロフ」が同一人物か文体指紋で照合できるツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"2つの文章の漢字率・文長リズムから「本人作かAI代筆か」を3秒監査👇\n{APP_URL}?tab=stylometry&sample=stylometry_case\n\n"
-            "※婚活AI代筆見極めガイド＆ワンコインパス(¥500)：\n"
-            "https://note.com/safe_swift4998/n/n0a3584f77250"
+            "2つの文章の漢字率・文長リズムから「本人作かAI代筆か」を3秒監査できます。\n"
+            f"{APP_URL}?tab=stylometry&sample=stylometry_case"
         ),
         "target_url": f"{APP_URL}topic-konkatsu-profile.html",
     },
@@ -331,9 +418,8 @@ DEBATE_THREADS_POSTS = [
             "（※応募時チャットと納品台本のズレを数値化するツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"応募文面と納品台本の文体乖離を数値化する無料チェッカー👇\n{APP_URL}?tab=stylometry&sample=stylometry_case\n\n"
-            "※YouTube台本AI丸投げの差し戻しテンプレ(¥500)：\n"
-            "https://note.com/safe_swift4998/n/n53dc9f139953"
+            "応募文面と納品台本の文体乖離をブラウザ内で数値化するチェッカーはこちら。\n"
+            f"{APP_URL}?tab=stylometry&sample=stylometry_case"
         ),
         "target_url": f"{APP_URL}topic-youtube-script.html",
     },
@@ -347,9 +433,8 @@ DEBATE_THREADS_POSTS = [
             "（※提出前に自分のESのAI疑惑％を調べる無料チェッカーはリプ欄👇）"
         ),
         "reply_text": (
-            f"提出前にES・ガクチカのAI疑惑スコアと危険箇所をセルフチェック（外部保存ゼロ）👇\n{APP_URL}?tab=stylometry&sample=ai_es\n\n"
-            "※AIっぽさを消すリライト法則＆面接深掘り対策(¥500)：\n"
-            "https://note.com/safe_swift4998/n/nfc9a0752197f"
+            "提出前にES・ガクチカのAI疑惑スコアと危険箇所を外部送信なしでセルフチェックできます。\n"
+            f"{APP_URL}?tab=stylometry&sample=ai_es"
         ),
         "target_url": f"{APP_URL}topic-gakuchika-es.html",
     },
@@ -363,8 +448,8 @@ DEBATE_THREADS_POSTS = [
             "（※詐欺スクリプト警戒度を3秒で判定できるツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"LINE誘導・ロマンス詐欺スクリプト危険度(%)をブラウザ内で3秒判定👇\n{APP_URL}?tab=messenger&sample=scam_dm\n\n"
-            f"👑 撃退・見極めテンプレ集(¥980)：{MAIN_PAID_NOTE_URL}"
+            "LINE誘導・ロマンス詐欺スクリプト危険度(%)をブラウザ内で3秒判定できます。\n"
+            f"{APP_URL}?tab=messenger&sample=scam_dm"
         ),
         "target_url": f"{APP_URL}topic-sns-romance.html",
     },
@@ -378,9 +463,8 @@ DEBATE_THREADS_POSTS = [
             "どちらの意見も多いですが、検収トラブルを減らす客観的な判断基準についてリプ欄に置いてます👇"
         ),
         "reply_text": (
-            f"発注者・ライター双方が客観スコアで品質確認できるゼロトラスト監査ツール👇\n{APP_URL}?tab=document&sample=cw_article\n\n"
-            "🪙 外注検収・品質合意用テンプレート(¥500)：\n"
-            "https://note.com/safe_swift4998/n/nc01f29891fed"
+            "発注者・ライター双方が客観スコアで品質確認できるゼロトラスト監査ツールです。\n"
+            f"{APP_URL}?tab=document&sample=cw_article"
         ),
         "target_url": f"{APP_URL}lp-crowdworks.html",
     },
@@ -394,8 +478,8 @@ DEBATE_THREADS_POSTS = [
             "（※自分のレポートがAI判定されないか事前チェックする無料ツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"提出前にWord(.docx)保存回数とAI判定率をローカルチェック（外部送信なし）👇\n{APP_URL}?tab=document&sample=ai_es\n\n"
-            f"👑 人間味リライト7大法則＆全機能解除パス(¥980)：{MAIN_PAID_NOTE_URL}"
+            "提出前にWord(.docx)保存回数とAI判定率を外部送信なしでローカルチェックできます。\n"
+            f"{APP_URL}?tab=document&sample=ai_es"
         ),
         "target_url": f"{APP_URL}topic-univ-report.html",
     },
@@ -409,8 +493,8 @@ DEBATE_THREADS_POSTS = [
             "（※アイコン画像のELA実写/AI解析ツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"相手のアイコン画像をアップロードしてAI生成ヒートマップ(ELA)を見る👇\n{APP_URL}?tab=photo_report\n\n"
-            f"👑 投資・ロマンス詐欺撃退テンプレ集(¥980)：{MAIN_PAID_NOTE_URL}"
+            "アイコン画像のAI生成ヒートマップ(ELA)とEXIF有無をブラウザ内で確認できます。\n"
+            f"{APP_URL}?tab=photo_report"
         ),
         "target_url": f"{APP_URL}topic-instagram-invest-dm.html",
     },
@@ -424,9 +508,8 @@ DEBATE_THREADS_POSTS = [
             "AIコピペ記事でドメイン評価落とさないための事前検収ツールをリプ欄に置いておきます👇"
         ),
         "reply_text": (
-            f"公開前に納品記事の「バースト性（文長揺らぎCV）」とAI率を監査👇\n{APP_URL}?tab=stylometry&sample=cw_article\n\n"
-            "🪙 SEO外注監査用ワンコインパス(¥500)：\n"
-            "https://note.com/safe_swift4998/n/nc01f29891fed"
+            "公開前に納品記事の「バースト性（文長揺らぎCV）」とAI率をローカル監査できます。\n"
+            f"{APP_URL}?tab=stylometry&sample=cw_article"
         ),
         "target_url": f"{APP_URL}topic-seo-agency-audit.html",
     },
@@ -439,8 +522,8 @@ DEBATE_THREADS_POSTS = [
             "AI出品テンプレと悪質無在庫業者を見分けるチェックリスト＆画像診断ツールはリプ欄👇"
         ),
         "reply_text": (
-            f"出品画像の圧縮誤差(ELA)＆商品説明AI度チェックツール👇\n{APP_URL}?tab=photo_report\n\n"
-            f"👑 無在庫見極め確認コメントテンプレ集(¥980)：{MAIN_PAID_NOTE_URL}"
+            "出品画像の圧縮誤差(ELA)＆商品説明AI度チェックを端末内のみで行えます。\n"
+            f"{APP_URL}?tab=photo_report"
         ),
         "target_url": f"{APP_URL}lp-mercari.html",
     },
@@ -454,9 +537,8 @@ DEBATE_THREADS_POSTS = [
             "（※怪しい長文DMの業者スコアを3秒判定できるツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"詐欺誘導スクリプト警戒度チェッカー（登録不要・端末内解析）👇\n{APP_URL}?tab=messenger&sample=scam_dm\n\n"
-            "🪙 マッチングアプリ業者対策ガイド(¥500)：\n"
-            "https://note.com/safe_swift4998/n/nbb1854050855"
+            "詐欺誘導スクリプト警戒度をブラウザ内のみで3秒チェックできます。\n"
+            f"{APP_URL}?tab=messenger&sample=scam_dm"
         ),
         "target_url": f"{APP_URL}lp-matching.html",
     },
@@ -469,8 +551,8 @@ DEBATE_THREADS_POSTS = [
             "（普段のチャット文とレポートの文体乖離を比較できる無料ツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"普段のSlack/LINE文と提出日報の文体乖離(AI代筆率)を比較👇\n{APP_URL}?tab=stylometry&sample=stylometry_case\n\n"
-            f"👑 全機能アンロックパス(¥980)：{MAIN_PAID_NOTE_URL}"
+            "普段のチャット文と提出日報の文体乖離(AI代筆率)を端末内のみで比較できます。\n"
+            f"{APP_URL}?tab=stylometry&sample=stylometry_case"
         ),
         "target_url": f"{APP_URL}topic-daily-report.html",
     },
@@ -484,9 +566,8 @@ DEBATE_THREADS_POSTS = [
             "（※提出前に『AI誤検知リスク』を無料テストできるツールはリプ欄👇）"
         ),
         "reply_text": (
-            f"提出前の文章の「文長揺らぎ(CV)」とAI判定スコアをセルフチェック👇\n{APP_URL}?tab=stylometry&sample=ai_es\n\n"
-            "🪙 誤検知回避リライト解説＆チェックパス(¥500)：\n"
-            "https://note.com/safe_swift4998/n/n0d8acbad0e15"
+            "提出前の文章の「文長揺らぎ(CV)」とAI判定スコアを外部送信なしでセルフチェックできます。\n"
+            f"{APP_URL}?tab=stylometry&sample=ai_es"
         ),
         "target_url": f"{APP_URL}topic-scholarship-essay.html",
     },
@@ -494,7 +575,7 @@ DEBATE_THREADS_POSTS = [
 
 
 def generate_threads_post_queue(topics: list = None) -> list:
-    """全SEOトピック42本＋二択議論型15本＝計57本のThreads 2連ツリー投稿キューを生成"""
+    """高信頼ナレッジ投稿6本＋二択議論型15本＋全SEOトピック42本＝計63本のThreads投稿キューを生成"""
     if topics is None:
         topics = list(seo.SEO_TOPICS)
         if len(topics) <= 20:
@@ -532,25 +613,37 @@ def generate_threads_post_queue(topics: list = None) -> list:
             }
         )
 
-    debate_items = []
-    for d in DEBATE_THREADS_POSTS:
-        txt = d["text"][:495]
-        rtxt = d["reply_text"][:495]
-        debate_items.append(
-            {
-                "slug": d["slug"],
-                "title": d["title"],
-                "topic_tag": d["topic_tag"],
-                "char_count": len(txt),
-                "text": txt,
-                "reply_text": rtxt,
-                "target_url": d["target_url"],
-                "checkout_url": MAIN_PAID_NOTE_URL,
-            }
-        )
+    def _format_curated(items: list) -> list:
+        formatted = []
+        for d in items:
+            txt = d["text"][:495]
+            rtxt = d["reply_text"][:495]
+            formatted.append(
+                {
+                    "slug": d["slug"],
+                    "title": d["title"],
+                    "topic_tag": d["topic_tag"],
+                    "char_count": len(txt),
+                    "text": txt,
+                    "reply_text": rtxt,
+                    "target_url": d["target_url"],
+                    "checkout_url": MAIN_PAID_NOTE_URL,
+                }
+            )
+        return formatted
 
-    # 先頭3本の議論型を最優先枠へ差し込み、残り12本を後ろへ連結（計57本）
-    combined = debate_items[:3] + base_queue + debate_items[3:]
+    insight_items = _format_curated(INSIGHT_THREADS_POSTS)
+    debate_items = _format_curated(DEBATE_THREADS_POSTS)
+
+    # 高信頼ナレッジ6本を最優先に配置し、議論型15本＋通常42本（重複slug除外）を連結
+    combined = []
+    seen_slugs = set()
+    for entry in insight_items + debate_items[:3] + base_queue + debate_items[3:]:
+        if entry["slug"] in seen_slugs:
+            continue
+        seen_slugs.add(entry["slug"])
+        combined.append(entry)
+
     queue = []
     for idx, entry in enumerate(combined, 1):
         queue.append({"index": idx, **entry})
@@ -887,7 +980,33 @@ def fetch_threads_live_insights() -> dict:
     }
 
 
-def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None, use_image_card: bool = False) -> dict:
+def _parse_threads_log_utc(info: dict, now_utc: datetime):
+    """threads_published_logエントリからUTC日時を安全に復元（古いローカルJST表記にもフォールバック）"""
+    utc_str = info.get("published_at_utc")
+    if utc_str:
+        try:
+            return datetime.strptime(utc_str, "%Y-%m-%dT%H:%M:%SZ").replace(tzinfo=timezone.utc)
+        except Exception:
+            pass
+    raw_str = info.get("published_at")
+    if not raw_str:
+        return None
+    try:
+        dt_utc = datetime.strptime(raw_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=timezone.utc)
+        if dt_utc > now_utc + timedelta(minutes=5):
+            jst = timezone(timedelta(hours=9))
+            return datetime.strptime(raw_str, "%Y-%m-%d %H:%M:%S").replace(tzinfo=jst).astimezone(timezone.utc)
+        return dt_utc
+    except Exception:
+        return None
+
+
+def run_threads_auto_syndication(
+    max_posts_per_run: int = 1,
+    topics: list = None,
+    use_image_card: bool = False,
+    min_interval_hours: float = 16.0,
+) -> dict:
     queue = generate_threads_post_queue(topics=topics)
 
     published_log = {}
@@ -910,6 +1029,35 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
             "message": f"Threads認証待ち（投稿キュー全{len(queue)}本生成済 / 公開済 {len(published_log)}本・THREADS_SESSION_COOKIE または Meta公式API設定待ち）",
         }
 
+    now_utc = datetime.now(timezone.utc)
+    latest_dt = None
+    for info in published_log.values():
+        dt = _parse_threads_log_utc(info, now_utc)
+        if dt and (latest_dt is None or dt > latest_dt):
+            latest_dt = dt
+
+    if min_interval_hours > 0 and latest_dt is not None:
+        elapsed_hours = (now_utc - latest_dt).total_seconds() / 3600.0
+        if elapsed_hours < min_interval_hours:
+            remaining_hours = round(min_interval_hours - elapsed_hours, 2)
+            insights = fetch_threads_live_insights()
+            return {
+                "mode": f"threads_{auth['auth_type']}_live",
+                "api_authenticated": True,
+                "queued_total": len(queue),
+                "published_total": len(published_log),
+                "newly_published": 0,
+                "cooldown_skipped": True,
+                "remaining_cooldown_hours": remaining_hours,
+                "last_error": None,
+                "insights": insights,
+                "results": [],
+                "message": (
+                    f"Threads クールダウン待機中（スパム判定回避・次回投稿まで残り {remaining_hours:.1f}h / "
+                    f"公開済: {len(published_log)}本 / 累計Views: {insights.get('total_views', 0)} / Likes: {insights.get('total_likes', 0)}）"
+                ),
+            }
+
     results = []
     posted_count = 0
     last_error = None
@@ -922,8 +1070,10 @@ def run_threads_auto_syndication(max_posts_per_run: int = 1, topics: list = None
         res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag, image_url=img_url)
         results.append({"slug": item["slug"], "topic_tag": t_tag, **res})
         if res.get("ok"):
+            now_post_utc = datetime.now(timezone.utc)
             published_log[item["slug"]] = {
                 "published_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+                "published_at_utc": now_post_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
                 "method": res.get("method"),
                 "media_type": res.get("media_type", "TEXT"),
                 "image_url": res.get("image_url"),

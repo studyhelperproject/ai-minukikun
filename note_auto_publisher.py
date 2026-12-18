@@ -69,6 +69,13 @@ TOP_HYBRID_UPGRADE_SLUGS = [
     "topic-note-brain",
     "topic-pairs-line",
     "topic-daily-report",
+    "topic-apology-mail",
+    "topic-mercari-description",
+    "topic-univ-report",
+    "topic-sns-romance",
+    "topic-google-review",
+    "topic-fukugyou-scam",
+    "topic-novel-fanfic-ai",
 ]
 
 
@@ -641,7 +648,7 @@ def post_and_publish_note_article(
     }
 
 
-def upgrade_existing_top_notes_to_hybrid_paid(cookies: dict) -> dict:
+def upgrade_existing_top_notes_to_hybrid_paid(cookies: dict, max_upgrades_per_run: int = 5) -> dict:
     """既にPV・スキを集めている既存の上位集客記事を直接購入可能なハイブリッド有料記事（¥500）へ転換"""
     if not cookies or not os.path.exists(NOTE_PUBLISHED_LOG):
         return {"upgraded": 0, "skipped": 0, "details": []}
@@ -657,6 +664,8 @@ def upgrade_existing_top_notes_to_hybrid_paid(cookies: dict) -> dict:
     skipped = 0
 
     for slug_base in TOP_HYBRID_UPGRADE_SLUGS:
+        if len([u for u in upgraded if "error" not in u]) >= max_upgrades_per_run:
+            break
         entry = published_log.get(slug_base)
         topic = topic_map.get(slug_base)
         if not entry or not topic:
@@ -725,7 +734,7 @@ def upgrade_existing_top_notes_to_hybrid_paid(cookies: dict) -> dict:
     return {"upgraded": len([u for u in upgraded if "error" not in u]), "skipped": skipped, "details": upgraded}
 
 
-def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) -> dict:
+def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 12) -> dict:
     """
     ターゲット層（#YouTube台本, #クラウドワークス, #マッチングアプリ, #ガクチカ, #Webライター 等）の最新記事を検索し、
     自動で「スキ（Like）」を送ることで相手に通知を届け、プロフィール・有料パス記事への折り返し流入を作る
@@ -764,6 +773,10 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
             if r.status_code != 200:
                 continue
             notes = r.json().get("data", {}).get("notes", {}).get("contents", [])
+            notes = sorted(
+                notes,
+                key=lambda x: (0 if (x.get("like_count") or 0) <= 15 else 1, x.get("like_count") or 0),
+            )
             for n in notes:
                 n_key = n.get("key")
                 u_name = (n.get("user") or {}).get("urlname", "")
@@ -801,7 +814,7 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
     }
 
 
-def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int = 8) -> dict:
+def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int = 12) -> dict:
     packages = generate_local_note_packages()
     cookies = get_note_cookies_via_api_or_env()
 
@@ -885,5 +898,5 @@ def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int
 
 
 if __name__ == "__main__":
-    out = run_note_auto_syndication(max_posts_per_run=1, max_likes_per_run=8)
+    out = run_note_auto_syndication(max_posts_per_run=1, max_likes_per_run=12)
     print(json.dumps(out, ensure_ascii=False, indent=2))

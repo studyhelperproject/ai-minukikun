@@ -903,6 +903,7 @@ function renderPremiumSection(data) {
     const hiddenSentencesCount = Math.max(sentences.length - 1, 1);
     const highRiskCount = sentences.filter((s) => s.ai_probability >= 65).length || 1;
     const scoreVal = Number(data.ai_probability) || 85;
+    const quickPass = getQuickPassForTab(currentTab);
     container.innerHTML = `
       ${sentenceHtml}
       <div class="paywall-wrapper">
@@ -924,8 +925,8 @@ function renderPremiumSection(data) {
             公式note（<strong>自動課金なし・返金申請対応</strong>）でシリアルコードを取得すると、全${hiddenSentencesCount}文のAI根拠ハイライト・本人文体乖離の詳細・実践テンプレ大全（計4,949文字超）・公式監査証明書PDFが<strong>10秒で全解放</strong>されます。外注1件のハズレ（¥3,000〜¥10,000）を阻止するだけで即回収できます。
           </p>
           <div style="display: flex; gap: 0.6rem; justify-content: center; flex-wrap: wrap;">
-            <a href="https://note.com/safe_swift4998/n/nc01f29891fed" target="_blank" rel="noopener noreferrer" class="btn btn-gold" onclick="openPaywallModal('診断結果から¥500パス')">
-              🪙 ワンコインで全機能解放（¥500）↗
+            <a href="${quickPass.url}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" onclick="openPaywallModal('診断結果から¥500パス')">
+              ${quickPass.label}
             </a>
             <a href="https://note.com/safe_swift4998/n/na1af72c84723" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="border-color: var(--gold); color: var(--gold);" onclick="openPaywallModal('診断結果から¥980総合パス')">
               👑 7日間徹底パス（¥980）↗
@@ -947,6 +948,17 @@ function copyTextById(elId) {
 
 function openPaywallModal(triggerName = "ペイウォール表示") {
   lastPaywallTrigger = triggerName;
+  const quickPass = getQuickPassForTab(currentTab);
+  const topLink = document.getElementById("modalQuickPassTopLink");
+  if (topLink) {
+    topLink.href = quickPass.url;
+    topLink.textContent = quickPass.label;
+  }
+  const cardLink = document.getElementById("modalQuickPassCardLink");
+  if (cardLink) {
+    cardLink.href = quickPass.url;
+    cardLink.textContent = quickPass.shortLabel;
+  }
   document.getElementById("paywallModal").classList.add("open");
 }
 
@@ -978,6 +990,33 @@ async function redeemLicenseCode() {
 
 // 決済ゲートウェイURL（Stripe Payment Link / note有料記事URL / BOOTH商品URL）
 // set_payment_url.py スクリプトまたはオーナー設定から本番URLが設定されます
+const TAB_QUICK_PASS_MAP = {
+  messenger: {
+    url: "https://note.com/safe_swift4998/n/nbb1854050855",
+    label: "🪙 マッチング・DM対策ワンコイン版（¥500）↗",
+    shortLabel: "🪙 ¥500 で今すぐコード取得 ↗",
+  },
+  document: {
+    url: "https://note.com/safe_swift4998/n/nc01f29891fed",
+    label: "🪙 外注記事・Word監査ワンコイン版（¥500）↗",
+    shortLabel: "🪙 ¥500 で今すぐコード取得 ↗",
+  },
+  stylometry: {
+    url: "https://note.com/safe_swift4998/n/nfc9a0752197f",
+    label: "🪙 ES・文体照合ワンコイン版（¥500）↗",
+    shortLabel: "🪙 ¥500 で今すぐコード取得 ↗",
+  },
+  photo_report: {
+    url: "https://note.com/safe_swift4998/n/n17eb8de71055",
+    label: "🪙 メルカリ・画像真贋ワンコイン版（¥500）↗",
+    shortLabel: "🪙 ¥500 で今すぐコード取得 ↗",
+  },
+};
+
+function getQuickPassForTab(tabName) {
+  return TAB_QUICK_PASS_MAP[tabName] || TAB_QUICK_PASS_MAP.document;
+}
+
 const DEFAULT_PAYMENT_URLS = {
   pass_980: "https://note.com/safe_swift4998/n/na1af72c84723",
   pro_1480: "https://note.com/safe_swift4998/n/na1af72c84723",
