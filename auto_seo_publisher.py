@@ -395,12 +395,27 @@ SEO_TOPICS = [
 
 
 def build_all_topic_pages() -> None:
+    note_pub_map = {}
+    note_pub_path = os.path.join(ROOT_DIR, "note_published_log.json")
+    if os.path.exists(note_pub_path):
+        try:
+            with open(note_pub_path, "r", encoding="utf-8") as f:
+                note_pub_map = json.load(f)
+        except Exception:
+            note_pub_map = {}
+
+    total_pages_count = 5 + len(SEO_TOPICS)
     links_html = "\n".join(
         f'<li><a href="{t["slug"]}" style="color:#38bdf8;">{t["h1"]}</a></li>'
         for t in SEO_TOPICS
     )
 
     for t in SEO_TOPICS:
+        slug_base = t["slug"].replace(".html", "")
+        note_entry = note_pub_map.get(slug_base) or {}
+        quick_pass_btn = ""
+        if note_entry.get("hybrid_paid") and note_entry.get("url"):
+            quick_pass_btn = f'<a href="{note_entry["url"]}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.95rem; padding:0.75rem 1.4rem;">🪙 この悩みのワンコイン対策パス（¥500）↗</a>'
         checklist_items = "\n".join(
             f'<li style="margin-bottom:0.45rem;">✅ {item}</li>' for item in t.get("checklist", [])
         )
@@ -489,7 +504,8 @@ def build_all_topic_pages() -> None:
         </p>
         <div style="display: flex; gap: 0.75rem; justify-content: center; flex-wrap: wrap;">
           <a href="index.html{cta_query}" class="btn btn-primary" style="font-size:0.95rem; padding:0.75rem 1.4rem;">🔍 今すぐこのケースを無料診断する（1クリック検証可）</a>
-          <a href="{NOTE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-gold" style="font-size:0.95rem; padding:0.75rem 1.4rem;">📝 公式noteで徹底監査パス(¥980)を取得 ↗</a>
+          {quick_pass_btn}
+          <a href="{NOTE_URL}" target="_blank" rel="noopener noreferrer" class="btn btn-outline" style="font-size:0.95rem; padding:0.75rem 1.4rem; border-color: var(--gold); color: var(--gold);">👑 公式noteで7日間パス(¥980)を取得 ↗</a>
         </div>
       </div>
 
@@ -499,7 +515,7 @@ def build_all_topic_pages() -> None:
       </div>
 
       <hr style="border: none; border-top: 1px solid var(--border-color); margin: 1.5rem 0;" />
-      <h2 style="font-size: 1rem; margin-bottom: 0.6rem;">📚 関連するAI見抜き方・監査ガイド一覧（全25ページ）</h2>
+      <h2 style="font-size: 1rem; margin-bottom: 0.6rem;">📚 関連するAI見抜き方・監査ガイド一覧（全{total_pages_count}ページ）</h2>
       <ul style="padding-left: 1.2rem; font-size: 0.84rem; line-height: 1.9;">
         <li><a href="lp-matching.html" style="color:#38bdf8; font-weight:700;">【特設LP】マッチングアプリ・LINEのAI業者＆ロマンス詐欺診断</a></li>
         <li><a href="lp-crowdworks.html" style="color:#38bdf8; font-weight:700;">【特設LP】クラウドワークス外注記事のChatGPTコピペ＆Wordリビジョン監査</a></li>

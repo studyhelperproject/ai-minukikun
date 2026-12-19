@@ -4,6 +4,11 @@
 let currentTab = "messenger";
 let isProUnlocked = localStorage.getItem("truthlens_pro") === "1";
 let isOwnerUnlocked = sessionStorage.getItem("truthlens_owner") === "1";
+const TODAY_QUOTA_KEY = new Date().toISOString().slice(0, 10);
+if (localStorage.getItem("truthlens_quota_date") !== TODAY_QUOTA_KEY) {
+  localStorage.setItem("truthlens_quota_date", TODAY_QUOTA_KEY);
+  localStorage.setItem("truthlens_quota", "1");
+}
 let freeQuotaLeft = parseInt(localStorage.getItem("truthlens_quota") ?? "1", 10);
 let lastAnalysisResult = null;
 let selectedImageDataUrl = null;
@@ -212,13 +217,13 @@ function loadSample(sampleKey) {
   if (sampleKey === "stylometry_case") {
     document.getElementById("refText").value = SAMPLES.stylometry_ref;
     document.getElementById("targetStylometryText").value = SAMPLES.stylometry_target;
-    runTextAnalysis("stylometry");
+    runTextAnalysis("stylometry", { isDemo: true });
     return;
   }
   const el = document.getElementById("messengerText");
   el.value = SAMPLES[sampleKey] || "";
   document.getElementById("charCountInfo").innerText = `文字数: ${el.value.length}文字`;
-  runTextAnalysis("messenger");
+  runTextAnalysis("messenger", { isDemo: true });
 }
 
 function checkQuotaBeforeRun() {
@@ -512,7 +517,7 @@ function generateBrowserCanvasEla(dataUrl, rawBytesStr, filename, subMode) {
   });
 }
 
-async function runTextAnalysis(mode) {
+async function runTextAnalysis(mode, options = {}) {
   let text = "";
   let refText = "";
   if (mode === "stylometry") {
@@ -527,7 +532,8 @@ async function runTextAnalysis(mode) {
     return;
   }
 
-  if (!checkQuotaBeforeRun()) return;
+  const isDemo = Boolean(options && options.isDemo);
+  if (!isDemo && !checkQuotaBeforeRun()) return;
 
   // ゼロトラスト・ブラウザ内完結エンジンで即時解析
   const data = analyzeJapaneseTextInBrowser(text, mode, refText);
@@ -606,7 +612,7 @@ async function loadDemoImage(kind) {
   document.getElementById("imagePreviewBox").style.display = "block";
   document.getElementById("selectedImageName").innerText = `選択中: ${selectedImageFilename}`;
   document.getElementById("imagePreviewEl").src = selectedImageDataUrl;
-  runImageAnalysis();
+  runImageAnalysis({ isDemo: true });
 }
 
 function handleImageFileSelect(ev) {
@@ -634,12 +640,13 @@ function handleImageFileSelect(ev) {
   binReader.readAsArrayBuffer(file);
 }
 
-async function runImageAnalysis() {
+async function runImageAnalysis(options = {}) {
   if (!selectedImageDataUrl) {
     alert("先に画像を選択するか、「🧪 検証用デモ画像」ボタンを押してください。");
     return;
   }
-  if (!checkQuotaBeforeRun()) return;
+  const isDemo = Boolean(options && options.isDemo);
+  if (!isDemo && !checkQuotaBeforeRun()) return;
 
   let subMode = "image_forensics";
   for (const r of document.getElementsByName("imgSubMode")) {
@@ -664,7 +671,7 @@ function loadDemoDocx() {
   const infoEl = document.getElementById("docFileInfo");
   infoEl.style.display = "block";
   infoEl.innerText = `📄 選択ファイル: ${selectedDocFilename}（Word編集リビジョン1回＝コピペ検証用）`;
-  runDocumentAnalysis();
+  runDocumentAnalysis({ isDemo: true });
 }
 
 function handleDocFileSelect(ev) {
@@ -693,12 +700,13 @@ function handleDocFileSelect(ev) {
   }
 }
 
-async function runDocumentAnalysis() {
+async function runDocumentAnalysis(options = {}) {
   if (!selectedDocDataUrl) {
     alert("先にファイルを選択するか、「🧪 外注ライターの一括コピペ保存Wordファイルを検証する」ボタンを押してください。");
     return;
   }
-  if (!checkQuotaBeforeRun()) return;
+  const isDemo = Boolean(options && options.isDemo);
+  if (!isDemo && !checkQuotaBeforeRun()) return;
 
   let targetText = SAMPLES.cw_article;
   if (selectedDocRawBytes && selectedDocFilename.toLowerCase().endsWith(".txt")) {

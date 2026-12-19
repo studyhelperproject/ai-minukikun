@@ -37,7 +37,7 @@ RECOMMENDED_HASHTAGS = [
     "#AI見抜きくん",
 ]
 
-# 能動的エンゲージメント（スキ回り）対象キーワード群（実需ユーザー純度の高い15タグ）
+# 能動的エンゲージメント（スキ回り）対象キーワード群（高LTV・実需純度の高い15タグ）
 OUTREACH_SEARCH_QUERIES = [
     "#クラウドワークス",
     "#Webライター",
@@ -46,13 +46,13 @@ OUTREACH_SEARCH_QUERIES = [
     "#YouTube台本",
     "#動画編集",
     "#SEO記事",
-    "#就活",
-    "#ガクチカ",
     "#マッチングアプリ",
     "#ペアーズ",
+    "#タップル",
+    "#with",
     "#婚活",
-    "#大学レポート",
-    "#小論文",
+    "#副業詐欺",
+    "#オンラインサロン",
     "#メルカリ",
 ]
 
@@ -76,6 +76,14 @@ TOP_HYBRID_UPGRADE_SLUGS = [
     "topic-google-review",
     "topic-fukugyou-scam",
     "topic-novel-fanfic-ai",
+    "topic-x-impress-zombie",
+    "topic-realestate-mail",
+    "topic-press-release",
+    "topic-translation-natural",
+    "topic-scholarship-essay",
+    "topic-medical-blog",
+    "topic-ptaspeech-greeting",
+    "topic-x-giveaway-scam",
 ]
 
 
@@ -734,7 +742,7 @@ def upgrade_existing_top_notes_to_hybrid_paid(cookies: dict, max_upgrades_per_ru
     return {"upgraded": len([u for u in upgraded if "error" not in u]), "skipped": skipped, "details": upgraded}
 
 
-def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 12) -> dict:
+def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) -> dict:
     """
     ターゲット層（#YouTube台本, #クラウドワークス, #マッチングアプリ, #ガクチカ, #Webライター 等）の最新記事を検索し、
     自動で「スキ（Like）」を送ることで相手に通知を届け、プロフィール・有料パス記事への折り返し流入を作る
@@ -814,7 +822,7 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 12) 
     }
 
 
-def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int = 12) -> dict:
+def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int = 15) -> dict:
     packages = generate_local_note_packages()
     cookies = get_note_cookies_via_api_or_env()
 
@@ -898,5 +906,5 @@ def run_note_auto_syndication(max_posts_per_run: int = 1, max_likes_per_run: int
 
 
 if __name__ == "__main__":
-    out = run_note_auto_syndication(max_posts_per_run=1, max_likes_per_run=12)
+    out = run_note_auto_syndication(max_posts_per_run=1, max_likes_per_run=15)
     print(json.dumps(out, ensure_ascii=False, indent=2))

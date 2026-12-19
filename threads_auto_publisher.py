@@ -1,6 +1,7 @@
 import json
 import os
 import time
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 import requests
@@ -933,10 +934,11 @@ def fetch_threads_live_insights() -> dict:
     total_reposts = 0
     posts_stats = []
 
-    for slug, info in published_log.items():
+    def _fetch_single_insight(item):
+        slug, info = item
         pid = info.get("post_id")
         if not pid:
-            continue
+            return None
         try:
             r = requests.get(
                 f"https://graph.threads.net/v1.0/{pid}/insights",
@@ -944,29 +946,29 @@ def fetch_threads_live_insights() -> dict:
                 timeout=10,
             )
             if r.status_code != 200:
-                continue
+                return None
             data = r.json().get("data", [])
             m = {x["name"]: x["values"][0]["value"] for x in data if x.get("values")}
-            v = int(m.get("views", 0))
-            l = int(m.get("likes", 0))
-            rep = int(m.get("replies", 0))
-            rp = int(m.get("reposts", 0))
-            total_views += v
-            total_likes += l
-            total_replies += rep
-            total_reposts += rp
-            posts_stats.append(
-                {
-                    "slug": slug,
-                    "permalink": info.get("permalink"),
-                    "views": v,
-                    "likes": l,
-                    "replies": rep,
-                    "reposts": rp,
-                }
-            )
+            return {
+                "slug": slug,
+                "permalink": info.get("permalink"),
+                "views": int(m.get("views", 0)),
+                "likes": int(m.get("likes", 0)),
+                "replies": int(m.get("replies", 0)),
+                "reposts": int(m.get("reposts", 0)),
+            }
         except Exception:
-            continue
+            return None
+
+    with ThreadPoolExecutor(max_workers=8) as executor:
+        for res in executor.map(_fetch_single_insight, published_log.items()):
+            if not res:
+                continue
+            total_views += res["views"]
+            total_likes += res["likes"]
+            total_replies += res["replies"]
+            total_reposts += res["reposts"]
+            posts_stats.append(res)
 
     posts_stats.sort(key=lambda x: (x["views"], x["likes"]), reverse=True)
     return {
@@ -1005,7 +1007,8 @@ def run_threads_auto_syndication(
     max_posts_per_run: int = 1,
     topics: list = None,
     use_image_card: bool = False,
-    min_interval_hours: float = 16.0,
+    min_interval_hours: float = 36.0,
+    enable_self_reply: bool = False,
 ) -> dict:
     queue = generate_threads_post_queue(topics=topics)
 
@@ -1053,7 +1056,7 @@ def run_threads_auto_syndication(
                 "insights": insights,
                 "results": [],
                 "message": (
-                    f"Threads クールダウン待機中（スパム判定回避・次回投稿まで残り {remaining_hours:.1f}h / "
+                    f"Threads 回復クールダウン待機中（スパム抑制解除・自己リプURL廃止モード・次回単発投稿まで残り {remaining_hours:.1f}h / "
                     f"公開済: {len(published_log)}本 / 累計Views: {insights.get('total_views', 0)} / Likes: {insights.get('total_likes', 0)}）"
                 ),
             }
@@ -1067,10 +1070,15 @@ def run_threads_auto_syndication(
         t_tag = item.get("topic_tag") or _select_threads_topic_tag(item["slug"])
         local_card = os.path.join(ROOT_DIR, "docs", "cards", f"{item['slug']}.png")
         img_url = f"{APP_URL}cards/{item['slug']}.png" if (use_image_card and os.path.exists(local_card)) else None
-        res = post_to_threads(item["text"], reply_text=item.get("reply_text"), topic_tag=t_tag, image_url=img_url)
+        reply_payload = item.get("reply_text") if enable_self_reply else None
+        res = post_to_threads(item["text"], reply_text=reply_payload, topic_tag=t_tag, image_url=img_url)
         results.append({"slug": item["slug"], "topic_tag": t_tag, **res})
         if res.get("ok"):
             now_post_utc = datetime.now(timezone.utc)
+            if enable_self_reply:
+                fmt = "2_step_tree_image_card_with_topic_tag" if res.get("media_type") == "IMAGE" else "2_step_tree_no_url_hook_with_topic_tag"
+            else:
+                fmt = "single_clean_text_with_topic_tag"
             published_log[item["slug"]] = {
                 "published_at": datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
                 "published_at_utc": now_post_utc.strftime("%Y-%m-%dT%H:%M:%SZ"),
@@ -1082,7 +1090,7 @@ def run_threads_auto_syndication(
                 "reply_post_id": res.get("reply_post_id"),
                 "reply_permalink": res.get("reply_permalink"),
                 "topic_tag": t_tag,
-                "format": "2_step_tree_image_card_with_topic_tag" if res.get("media_type") == "IMAGE" else "2_step_tree_no_url_hook_with_topic_tag",
+                "format": fmt,
                 "code": res.get("code"),
                 "title": item["title"],
             }
@@ -1108,7 +1116,7 @@ def run_threads_auto_syndication(
         "insights": insights,
         "results": results,
         "message": (
-            f"Threads 2連ツリー自動投稿稼働中（公開済: {len(published_log)}本 / 今回新規: {posted_count}本 / "
+            f"Threads {'単発ナレッジ自動投稿' if not enable_self_reply else '2連ツリー自動投稿'}稼働中（公開済: {len(published_log)}本 / 今回新規: {posted_count}本 / "
             f"累計Views: {insights.get('total_views', 0)} / Likes: {insights.get('total_likes', 0)}"
             + (f" / エラー: {last_error[:60]}" if last_error else "")
             + "）"
