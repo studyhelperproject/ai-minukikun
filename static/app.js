@@ -132,7 +132,13 @@ document.addEventListener("DOMContentLoaded", () => {
     switchTab(initTab);
   }
   const initSample = params.get("sample");
-  if (initSample && (SAMPLES[initSample] || initSample === "stylometry_case")) {
+  if (initSample === "ai_art" || initSample === "report_photo") {
+    setTimeout(() => loadDemoImage(initSample), 120);
+  } else if (initSample === "demo_docx") {
+    setTimeout(() => loadDemoDocx(), 120);
+  } else if (initSample === "ai_es" && initTab === "stylometry") {
+    setTimeout(() => loadSample("stylometry_case"), 120);
+  } else if (initSample && (SAMPLES[initSample] || initSample === "stylometry_case")) {
     setTimeout(() => loadSample(initSample), 120);
   }
 

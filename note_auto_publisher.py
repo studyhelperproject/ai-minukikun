@@ -432,8 +432,8 @@ def upgrade_main_paid_note(cookies: dict, force: bool = False) -> dict:
         except Exception:
             state = {}
 
-    if state.get("main_note_v2_upgraded") and not force:
-        return {"ok": True, "skipped": True, "reason": "already_v2"}
+    if state.get("main_note_v3_security_fix") and not force:
+        return {"ok": True, "skipped": True, "reason": "already_v3"}
 
     title = "LINE・マッチングアプリのAI業者や、外注記事のChatGPT丸投げを3秒で見抜く『AI見抜きくん Pro』徹底監査パス"
     sep = MAIN_PAID_NOTE_SEPARATOR
@@ -460,7 +460,7 @@ def upgrade_main_paid_note(cookies: dict, force: bool = False) -> dict:
             ),
             _h2("■ 本記事（¥980）の有料エリアで即座に手に入る2大特典（計4,200文字超）"),
             "<ol>"
-            "<li><p><strong>【即時解放】『AI見抜きくん Pro』全機能アンロック用シリアルコード（MINUKI-980-PASS）</strong><br>"
+            "<li><p><strong>【即時解放】『AI見抜きくん Pro』全機能アンロック用・専用シリアルコード（購入直後の有料エリア先頭に記載）</strong><br>"
             "・1日1回制限を完全解除（何度でも無制限スキャン）<br>"
             "・隠された文単位のAI根拠ハイライト（全センテンス表示）＆全フォレンジック証拠の即時開示<br>"
             "・Word(.docx)「保存回数1回＝一括コピペ」証拠検出＆画像ELA圧縮誤差ヒートマップ解析<br>"
@@ -544,6 +544,7 @@ def upgrade_main_paid_note(cookies: dict, force: bool = False) -> dict:
     ok = r_put.status_code in (200, 201)
     if ok:
         state["main_note_v2_upgraded"] = True
+        state["main_note_v3_security_fix"] = True
         state["main_note_upgraded_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with open(NOTE_UPGRADE_STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=2)
@@ -775,7 +776,7 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
         if len(liked_now) >= max_likes_per_run:
             break
         q_enc = urllib.parse.quote(tag)
-        search_url = f"https://note.com/api/v3/searches?context=note&q={q_enc}&size=8&start=0&sort=new"
+        search_url = f"https://note.com/api/v3/searches?context=note&q={q_enc}&size=15&start=0&sort=new"
         try:
             r = requests.get(search_url, cookies=cookies, headers=headers, timeout=10)
             if r.status_code != 200:

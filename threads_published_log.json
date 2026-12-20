@@ -390,5 +390,20 @@
     "format": "2_step_tree_no_url_hook_with_topic_tag",
     "code": null,
     "title": "外注SEO記事のWordプロパティを見たら編集保存回数1回だった話"
+  },
+  "insight-mercari-01": {
+    "published_at": "2026-12-20 11:03:02",
+    "published_at_utc": "2026-12-20T02:03:02Z",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18049505417646934",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhJyPVbneaT",
+    "reply_post_id": null,
+    "reply_permalink": null,
+    "topic_tag": "メルカリ",
+    "format": "single_clean_text_with_topic_tag",
+    "code": null,
+    "title": "フリマのAI説明文と無在庫・拾い画の見分け方メモ"
   }
 }
