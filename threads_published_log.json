@@ -405,5 +405,20 @@
     "format": "single_clean_text_with_topic_tag",
     "code": null,
     "title": "フリマのAI説明文と無在庫・拾い画の見分け方メモ"
+  },
+  "insight-jobhunt-01": {
+    "published_at": "2026-12-21 19:54:54",
+    "published_at_utc": "2026-12-21T19:54:54Z",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18205057114385389",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhORswOj1am",
+    "reply_post_id": null,
+    "reply_permalink": null,
+    "topic_tag": "就活",
+    "format": "single_clean_text_with_topic_tag",
+    "code": null,
+    "title": "自作のESや実習レポートがAI誤検知されやすくなる文章の共通点"
   }
 }
