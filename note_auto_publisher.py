@@ -228,8 +228,9 @@ def build_hybrid_note_payload(topic: dict, sep_id: str = None, price: int = 500)
                 "たった1件の見抜きミスが、外注費数千〜数万円の無駄払い、SEO順位下落、就活・レポートでの信用失墜、あるいは詐欺被害に直結する時代になりました。"
             ),
             _p(
-                "▼ <strong>まずは無料でAI疑惑スコア（%）を1回診断してみる（登録不要・ブラウザ完結）</strong><br>"
-                f'<a href="{direct_tool_url}" target="_blank" rel="nofollow noopener">{direct_tool_url}</a>'
+                "▼ <strong>まずは無料でAI疑惑スコア（%）を診断してみる（登録不要・ブラウザ完結）</strong><br>"
+                f'<a href="{direct_tool_url}" target="_blank" rel="nofollow noopener">🔍 無料でAI疑惑スコアを今すぐ診断してみる（1クリック起動）↗</a><br>'
+                f'※ 記事末尾の有料エリア（ワンコイン¥{price}・自動課金なし）では「全機能アンロック用シリアルコード」と「そのまま送れる差し戻し・追及テンプレ大全」を即取得できます。'
             ),
             "<hr>",
             _h2(f"1. なぜ今「{topic['h1'][:24]}...」が深刻なリスクなのか？"),
@@ -432,8 +433,8 @@ def upgrade_main_paid_note(cookies: dict, force: bool = False) -> dict:
         except Exception:
             state = {}
 
-    if state.get("main_note_v3_security_fix") and not force:
-        return {"ok": True, "skipped": True, "reason": "already_v3"}
+    if state.get("main_note_v4_cta_boost") and not force:
+        return {"ok": True, "skipped": True, "reason": "already_v4"}
 
     title = "LINE・マッチングアプリのAI業者や、外注記事のChatGPT丸投げを3秒で見抜く『AI見抜きくん Pro』徹底監査パス"
     sep = MAIN_PAID_NOTE_SEPARATOR
@@ -444,6 +445,10 @@ def upgrade_main_paid_note(cookies: dict, force: bool = False) -> dict:
                 "<strong>「外注ライターに払った5,000円、ChatGPTの丸投げコピペだった…」<br>"
                 "「就活ESや提出レポート、AI判定ツールで弾かれたら内定・単位が一瞬で消える…」<br>"
                 "「マッチングアプリの丁寧すぎる返信、ロマンス詐欺・投資誘導AI業者に時間とお金を奪われたくない…」</strong>"
+            ),
+            _p(
+                "▼ <strong>まずは無料版でAI疑惑スコア（%）を試してみる（登録不要・ブラウザ完結）</strong><br>"
+                f'<a href="{APP_URL}?tab=messenger&sample=scam_dm" target="_blank" rel="nofollow noopener">🔍 AI見抜きくん Pro 無料診断ページを開く（外部保存ゼロ）↗</a>'
             ),
             _p(
                 "そんな致命的な損失・トラブルをたった<strong>¥980（7日間・自動更新なし）</strong>で完全に阻止する、"
@@ -545,6 +550,7 @@ def upgrade_main_paid_note(cookies: dict, force: bool = False) -> dict:
     if ok:
         state["main_note_v2_upgraded"] = True
         state["main_note_v3_security_fix"] = True
+        state["main_note_v4_cta_boost"] = True
         state["main_note_upgraded_at"] = datetime.now().strftime("%Y-%m-%d %H:%M:%S")
         with open(NOTE_UPGRADE_STATE, "w", encoding="utf-8") as f:
             json.dump(state, f, ensure_ascii=False, indent=2)

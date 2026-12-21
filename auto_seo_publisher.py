@@ -94,7 +94,7 @@ SEO_TOPICS = [
         "desc": "提出されたレポートや小論文の文長揺らぎ（Burstiness）と語尾の単調さからAI使用率を判定。過去の本人提出物との文体指紋比較で代筆を客観的に証明します。",
         "kw": "大学レポート ChatGPT バレる 仕組み, 課題 AI判定 ツール 無料, 読書感想文 AI チェッカー",
         "cta_tab": "document",
-        "sample_key": "cw_article",
+        "sample_key": "demo_docx",
         "body": "大学や高校・社内研修のレポート課題において、人間が書いた文章は『短い強調文』と『長い説明文』が混ざり合う（高バースト性）のに対し、LLM（大規模言語モデル）が出力する文章は1文あたりの文字数が45〜65文字前後に均一化される統計的性質があります。『AI見抜きくん Pro』は日本語の助詞分布と文長変動係数（CV値）を解析し、さらに紙で提出されたレポートのスマホ撮影画像からの検査やWord/PDFの直接監査にも対応しています。",
         "checklist": [
             "文長変動係数（CV値）が 0.35 未満で、すべての文の長さが揃いすぎている",
@@ -113,7 +113,7 @@ SEO_TOPICS = [
         "desc": "Stable DiffusionやMidjourneyの隠しメタデータ署名検出、iPhone/AndroidカメラEXIF検査、およびELA（圧縮誤差ヒートマップ）でAI生成画像を3秒で見抜きます。",
         "kw": "AI生成画像 見分け方 サイト, メルカリ 写真 加工 判定, SNS アイコン AI 見抜く",
         "cta_tab": "photo_report",
-        "sample_key": "scam_dm",
+        "sample_key": "ai_art",
         "body": "画像生成AI（Stable Diffusion XL / Midjourney / Flux等）で生成された人物アイコンや商品画像は、パッと見では実写と区別がつきません。しかし画像ファイルのバイナリ内部には生成パラメータ（Steps / Sampler / CFG scale）のチャンクが残存していたり、iPhone等の光学カメラセンサー固有のEXIF情報や微細なセンサーノイズが欠落しています。『AI見抜きくん Pro』は画像を外部サーバーに送信することなく、ブラウザ内でELA（Error Level Analysis）ヒートマップを生成してAI特有の異常な平滑化領域を可視化します。",
         "checklist": [
             "画像解像度が 1024×1024px や 512×512px など生成AIの標準出力サイズと完全一致している",

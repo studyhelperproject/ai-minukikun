@@ -26,8 +26,8 @@
     "slug": "insight-jobhunt-01",
     "title": "自作のESや実習レポートがAI誤検知されやすくなる文章の共通点",
     "topic_tag": "就活",
-    "char_count": 236,
-    "text": "就活のESや看護・大学の実習レポートで、自分の頭で書いた文章なのにAIチェックに引っかかってしまうケースを何件か見ました。\n\n共通しているのは、丁寧さを意識するあまり「まず第一に」「〜が不可欠です」「総じて〜」といった接続詞や、同じくらいの長さの文が連続していること。文章の「緩急（短い結論の文と具体例の長い文の差）」が少ないと、統計判定上はAIと区別がつかなくなります。\n\n提出前に1度、自分の文章の文長バランスを客観数値で見ておくと、誤解されるリスクをかなり防げます。",
+    "char_count": 278,
+    "text": "就活のESや看護・大学の実習レポートで、自分の頭で書いた文章なのにAIチェックに引っかかってしまうケースを何件か見ました。\n\n共通しているのは、丁寧さを意識するあまり「まず第一に」「〜が不可欠です」「総じて〜」といった接続詞や、同じくらいの長さの文が連続していること。文章の「緩急（短い結論の文と具体例の長い文の差）」が少ないと、統計判定上はAIと区別がつかなくなります。\n\n提出前に1度、自分の文章の文長バランスを客観数値で見ておくと、誤解されるリスクをかなり防げます（同じ観点で文体チェックできる『AI見抜きくん』は自分のプロフィールに置いています）。",
     "reply_text": "ESやレポートを外部サーバーに送らず、ブラウザ内だけで文長バラつき（Burstiness）とAI疑惑スコアを事前確認できるツールを置いています。\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=stylometry&sample=ai_es",
     "target_url": "https://studyhelperproject.github.io/ai-minukikun/topic-nursing-report-ai.html",
     "checkout_url": "https://note.com/safe_swift4998/n/na1af72c84723"
@@ -37,8 +37,8 @@
     "slug": "insight-matching-01",
     "title": "マッチングアプリで即LINE誘導してくる丁寧すぎる長文の正体",
     "topic_tag": "マッチングアプリ",
-    "char_count": 236,
-    "text": "マッチングアプリで知り合って2〜3通目で「普段アプリをあまり見ないのでLINEで話しませんか？」と来る相手、人間だと思ってやり取りしていたら実はLLMを使った自動応答スクリプトだった例がかなり増えています。\n\n見分けるポイントはプロフィールの丁寧さではなく、短文のやり取りと長文の挨拶で「漢字の比率」や「句読点の打ち方」が別人のように乖離しているかどうか。\n\n少しでも翻訳調や不自然な敬語の均質さを感じたら、個人情報を渡す前に一度冷静に文体の違和感を確認するのが安全です。",
+    "char_count": 271,
+    "text": "マッチングアプリで知り合って2〜3通目で「普段アプリをあまり見ないのでLINEで話しませんか？」と来る相手、人間だと思ってやり取りしていたら実はLLMを使った自動応答スクリプトだった例がかなり増えています。\n\n見分けるポイントはプロフィールの丁寧さではなく、短文のやり取りと長文の挨拶で「漢字の比率」や「句読点の打ち方」が別人のように乖離しているかどうか。\n\n少しでも翻訳調や不自然な敬語の均質さを感じたら、個人情報を渡す前に一度冷静に文体の違和感を確認するのが安全です（無料で業者文体を判定できる『AI見抜きくん』はプロフに置いています）。",
     "reply_text": "不審なDM・メッセージの業者スクリプト傾向や文体乖離を端末内のみで判定できる無料チェッカーを公開しています。\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=messenger&sample=scam_dm",
     "target_url": "https://studyhelperproject.github.io/ai-minukikun/topic-pairs-line.html",
     "checkout_url": "https://note.com/safe_swift4998/n/na1af72c84723"
@@ -48,8 +48,8 @@
     "slug": "insight-kindle-01",
     "title": "Kindle出版のAI丸投げ外注で著作権・アカウント停止リスクを避ける基準",
     "topic_tag": "Webライター",
-    "char_count": 235,
-    "text": "Kindle（KDP）向けの電子書籍執筆を外注する際、最近はChatGPTに章立てごと書かせてほぼ無修正で納品してくるケースが珍しくありません。\n\n一見すると日本語が破綻していないため検収を通してしまいがちですが、読者レビューで「内容が薄くAIっぽい」と低評価が集中したり、プラットフォーム側の品質審査に抵触する原因になります。\n\n最初のやり取りの短文メッセージと納品原稿の「文体指紋（漢字率・語尾パターン）」を比較すると、本人執筆か丸投げかが数字ではっきり分かれます。",
+    "char_count": 267,
+    "text": "Kindle（KDP）向けの電子書籍執筆を外注する際、最近はChatGPTに章立てごと書かせてほぼ無修正で納品してくるケースが珍しくありません。\n\n一見すると日本語が破綻していないため検収を通してしまいがちですが、読者レビューで「内容が薄くAIっぽい」と低評価が集中したり、プラットフォーム側の品質審査に抵触する原因になります。\n\n最初のやり取りの短文メッセージと納品原稿の「文体指紋（漢字率・語尾パターン）」を比較すると、本人執筆か丸投げかが数字ではっきり分かれます（文体照合用の無料ツール『AI見抜きくん』はプロフから使えます）。",
     "reply_text": "応募チャット文と納品原稿の2つを並べて、漢字率や文体リズムの一致度をローカル判定できるツールを公開しています。\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=stylometry&sample=stylometry_case",
     "target_url": "https://studyhelperproject.github.io/ai-minukikun/topic-kindle-kdp-book.html",
     "checkout_url": "https://note.com/safe_swift4998/n/na1af72c84723"
@@ -59,8 +59,8 @@
     "slug": "insight-youtube-01",
     "title": "YouTube解説台本の外注で視聴維持率が落ちる「AI構文」の特徴",
     "topic_tag": "動画編集",
-    "char_count": 226,
-    "text": "YouTubeの解説動画やショート動画の台本外注で、納品された台本をそのまま音声化して投稿したら視聴維持率が大きく落ちた、という相談をよく見かけます。\n\n原因を調べると、セリフのテンポが一定で口語特有のタメや言い換えがなく、「さらに注目すべき点として〜」「このように〜が重要です」と論文調のLLM構文が並んでいることが多いです。\n\n収録・編集に入る前のテキスト段階で「口語リズムの揺らぎ」があるかチェックするだけで、作り直しの手戻りを大幅に減らせます。",
+    "char_count": 262,
+    "text": "YouTubeの解説動画やショート動画の台本外注で、納品された台本をそのまま音声化して投稿したら視聴維持率が大きく落ちた、という相談をよく見かけます。\n\n原因を調べると、セリフのテンポが一定で口語特有のタメや言い換えがなく、「さらに注目すべき点として〜」「このように〜が重要です」と論文調のLLM構文が並んでいることが多いです。\n\n収録・編集に入る前のテキスト段階で「口語リズムの揺らぎ」があるかチェックするだけで、作り直しの手戻りを大幅に減らせます（ブラウザ完結の無料チェッカー『AI見抜きくん』はプロフに置いています）。",
     "reply_text": "YouTube台本や記事テキストのAI構文率・口語リズムの揺らぎをブラウザ内で確認できるツールを公開しています。\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=stylometry&sample=stylometry_case",
     "target_url": "https://studyhelperproject.github.io/ai-minukikun/topic-youtube-script.html",
     "checkout_url": "https://note.com/safe_swift4998/n/na1af72c84723"
@@ -182,7 +182,7 @@
     "topic_tag": "メルカリ",
     "char_count": 330,
     "text": "これ地味に怖いんですが、最近の「その写真、本物の実写？AI生成画像や加工フェイクをブラウザ内で暴く画像フォレンジック」まわりの文章ってパッと見じゃ人間かChatGPTか分からなくなってますよね…。\n\n見分ける時の一番確実なサインがこの3つ👇\n① 画像解像度が 1024×1024px や 512×512px など生成AIの標準出力サイズと完全一致している\n② スマホで撮影したはずなのに、iPhone / Galaxy 等のカメラEXIFタグが完全に欠落している\n③ ELAヒートマップで見ると、背景と人物の境界や肌の表面に不自然な平滑化ブロックがある\n\nあとで見返して見抜けるように保存（いいね）推奨✍️\n（※無料3秒チェッカー＆差し戻しテンプレはリプ欄👇）",
-    "reply_text": "登録不要・外部サーバー送信ゼロで今すぐ3秒真贋チェックできます👇\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=photo_report&sample=scam_dm\n\n※差し戻し・交渉テンプレ18種＋Pro全機能コード：\n🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n👑 総合パス(¥980)：https://note.com/safe_swift4998/n/na1af72c84723",
+    "reply_text": "登録不要・外部サーバー送信ゼロで今すぐ3秒真贋チェックできます👇\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=photo_report&sample=ai_art\n\n※差し戻し・交渉テンプレ18種＋Pro全機能コード：\n🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n👑 総合パス(¥980)：https://note.com/safe_swift4998/n/na1af72c84723",
     "target_url": "https://studyhelperproject.github.io/ai-minukikun/topic-mercari-fake.html",
     "checkout_url": "https://note.com/safe_swift4998/n/na1af72c84723"
   },
@@ -534,7 +534,7 @@
     "topic_tag": "就活",
     "char_count": 300,
     "text": "これ地味に怖いんですが、最近の「大学レポート・課題論文のChatGPT代筆をスマホカメラ撮影＆PDF/Wordから即」まわりの文章ってパッと見じゃ人間かChatGPTか分からなくなってますよね…。\n\n見分ける時の一番確実なサインがこの3つ👇\n① 文長変動係数（CV値）が 0.35 未満で、すべての文の長さが揃いすぎている\n② 講義内で扱っていない専門用語や、一般的な教科書的要約が唐突に並んでいる\n③ 過去のミニッツペーパー（手書き感想）と今回のレポートで漢字含有率が10%以上乖離している\n\nあとで見返して見抜けるように保存（いいね）推奨✍️\n（※無料3秒チェッカー＆差し戻しテンプレはリプ欄👇）",
-    "reply_text": "登録不要・外部サーバー送信ゼロで今すぐ3秒真贋チェックできます👇\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=document&sample=cw_article\n\n※差し戻し・交渉テンプレ18種＋Pro全機能コード：\n🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n👑 総合パス(¥980)：https://note.com/safe_swift4998/n/na1af72c84723",
+    "reply_text": "登録不要・外部サーバー送信ゼロで今すぐ3秒真贋チェックできます👇\nhttps://studyhelperproject.github.io/ai-minukikun/?tab=document&sample=demo_docx\n\n※差し戻し・交渉テンプレ18種＋Pro全機能コード：\n🪙 ワンコイン版(¥500)：https://note.com/safe_swift4998/n/nc01f29891fed\n👑 総合パス(¥980)：https://note.com/safe_swift4998/n/na1af72c84723",
     "target_url": "https://studyhelperproject.github.io/ai-minukikun/topic-univ-report.html",
     "checkout_url": "https://note.com/safe_swift4998/n/na1af72c84723"
   },
