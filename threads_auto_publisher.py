@@ -1003,12 +1003,32 @@ def _parse_threads_log_utc(info: dict, now_utc: datetime):
         return None
 
 
+def _sanitize_text_for_single_post(text: str) -> str:
+    """自己リプなし単発投稿用に、存在しないリプ欄誘導や保存ベイト文言を除去し自然なプロフ導線へ整える"""
+    cleaned_lines = []
+    bait_markers = ("リプ欄", "コメント区", "reply below", "保存（いいね）推奨", "保存して")
+    for line in (text or "").splitlines():
+        if any(m in line for m in bait_markers):
+            continue
+        cleaned_lines.append(line)
+    out = "\n".join(cleaned_lines).strip()
+    while "\n\n\n" in out:
+        out = out.replace("\n\n\n", "\n\n")
+    if "AI見抜きくん" not in out:
+        has_jp = any("\u3040" <= ch <= "\u30ff" or "\u4e00" <= ch <= "\u9fff" for ch in out)
+        suffix = "\n\n（ブラウザ完結の無料ツール『AI見抜きくん』は自分のプロフィールに置いています。）" if has_jp else ""
+        if suffix and len(out) + len(suffix) <= 495:
+            out += suffix
+    return out[:495]
+
+
 def run_threads_auto_syndication(
     max_posts_per_run: int = 1,
     topics: list = None,
     use_image_card: bool = False,
-    min_interval_hours: float = 36.0,
+    min_interval_hours: float = 28.0,
     enable_self_reply: bool = False,
+    allowed_jst_hours: tuple = (7, 23),
 ) -> dict:
     queue = generate_threads_post_queue(topics=topics)
 
@@ -1033,6 +1053,25 @@ def run_threads_auto_syndication(
         }
 
     now_utc = datetime.now(timezone.utc)
+    now_jst = now_utc.astimezone(timezone(timedelta(hours=9)))
+    if allowed_jst_hours and not (allowed_jst_hours[0] <= now_jst.hour <= allowed_jst_hours[1]):
+        insights = fetch_threads_live_insights()
+        return {
+            "mode": f"threads_{auth['auth_type']}_live",
+            "api_authenticated": True,
+            "queued_total": len(queue),
+            "published_total": len(published_log),
+            "newly_published": 0,
+            "offpeak_skipped": True,
+            "last_error": None,
+            "insights": insights,
+            "results": [],
+            "message": (
+                f"Threads 深夜帯スキップ（現在 {now_jst.strftime('%H:%M JST')} / 好適配信帯 {allowed_jst_hours[0]:02d}:00-{allowed_jst_hours[1]:02d}:59 JST まで温存 / "
+                f"公開済: {len(published_log)}本 / 累計Views: {insights.get('total_views', 0)} / Likes: {insights.get('total_likes', 0)}）"
+            ),
+        }
+
     latest_dt = None
     for info in published_log.values():
         dt = _parse_threads_log_utc(info, now_utc)
@@ -1071,7 +1110,8 @@ def run_threads_auto_syndication(
         local_card = os.path.join(ROOT_DIR, "docs", "cards", f"{item['slug']}.png")
         img_url = f"{APP_URL}cards/{item['slug']}.png" if (use_image_card and os.path.exists(local_card)) else None
         reply_payload = item.get("reply_text") if enable_self_reply else None
-        res = post_to_threads(item["text"], reply_text=reply_payload, topic_tag=t_tag, image_url=img_url)
+        post_body = item["text"] if enable_self_reply else _sanitize_text_for_single_post(item["text"])
+        res = post_to_threads(post_body, reply_text=reply_payload, topic_tag=t_tag, image_url=img_url)
         results.append({"slug": item["slug"], "topic_tag": t_tag, **res})
         if res.get("ok"):
             now_post_utc = datetime.now(timezone.utc)

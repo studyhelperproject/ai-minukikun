@@ -56,7 +56,24 @@ OUTREACH_SEARCH_QUERIES = [
     "#メルカリ",
 ]
 
-SPAM_OUTREACH_KEYWORDS = ("競艇", "競馬", "競輪", "パチンコ", "スロット", "オンラインカジノ", "予想AI", "日給", "爆益")
+SPAM_OUTREACH_KEYWORDS = (
+    "競艇",
+    "競馬",
+    "競輪",
+    "パチンコ",
+    "スロット",
+    "オンラインカジノ",
+    "予想ai",
+    "日給",
+    "爆益",
+    "不労所得",
+    "keirin",
+    "keiba",
+    "kyotei",
+    "pachinko",
+    "casino",
+    "binary",
+)
 
 TOP_HYBRID_UPGRADE_SLUGS = [
     "topic-gakuchika-es",
@@ -764,6 +781,7 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
                 engaged = json.load(f)
         except Exception:
             engaged = {}
+    engaged_users = {(v.get("user") or "").lower() for v in engaged.values() if v.get("user")}
 
     headers = {
         "Content-Type": "application/json",
@@ -795,10 +813,12 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
             for n in notes:
                 n_key = n.get("key")
                 u_name = (n.get("user") or {}).get("urlname", "")
+                u_lower = u_name.lower()
                 n_title = n.get("name", "") or ""
-                if not n_key or u_name == "safe_swift4998" or n_key in engaged or n.get("is_liked"):
+                title_lower = n_title.lower()
+                if not n_key or u_name == "safe_swift4998" or n_key in engaged or (u_lower and u_lower in engaged_users) or n.get("is_liked"):
                     continue
-                if any(bad in n_title or bad in u_name for bad in SPAM_OUTREACH_KEYWORDS):
+                if any(bad in title_lower or bad in u_lower for bad in SPAM_OUTREACH_KEYWORDS):
                     continue
                 r_like = requests.post(
                     f"https://note.com/api/v3/notes/{n_key}/likes",
@@ -813,6 +833,8 @@ def run_proactive_target_engagement(cookies: dict, max_likes_per_run: int = 15) 
                         "query": tag,
                         "user": u_name,
                     }
+                    if u_lower:
+                        engaged_users.add(u_lower)
                     liked_now.append({"key": n_key, "query": tag, "user": u_name})
                     time.sleep(1.5)
                     break  # 1タグ1件で次のジャンルへ移動し多様性を確保

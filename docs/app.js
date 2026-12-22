@@ -751,7 +751,14 @@ function renderAnalysisResult(data, origImgUrl = null) {
   const shareBar = document.getElementById("viralShareBar");
   if (shareBar) {
     const scoreVal = Number(data.ai_probability) || 85;
-    const shareMsg = `『AI見抜きくん Pro』で文章をフォレンジック検査した結果、AI生成・業者疑惑スコアは【${scoreVal}%（${data.verdict_badge || ""}）】でした。 #AI見抜きくん #ChatGPT #Webライター https://studyhelperproject.github.io/ai-minukikun/`;
+    const tagMap = {
+      messenger: "#AI見抜きくん #マッチングアプリ #LINE詐欺",
+      stylometry: "#AI見抜きくん #ChatGPT #就活ES #Webライター",
+      photo_report: "#AI見抜きくん #メルカリ #AI画像判定",
+      document: "#AI見抜きくん #Webライター #大学レポート",
+    };
+    const shareTags = tagMap[currentTab] || "#AI見抜きくん #ChatGPT #Webライター";
+    const shareMsg = `『AI見抜きくん Pro』で文章をフォレンジック検査した結果、AI生成・業者疑惑スコアは【${scoreVal}%（${data.verdict_badge || ""}）】でした。 ${shareTags} https://studyhelperproject.github.io/ai-minukikun/`;
     const encMsg = encodeURIComponent(shareMsg);
     shareBar.style.display = "flex";
     shareBar.style.alignItems = "center";
