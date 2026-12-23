@@ -420,5 +420,20 @@
     "format": "single_clean_text_with_topic_tag",
     "code": null,
     "title": "自作のESや実習レポートがAI誤検知されやすくなる文章の共通点"
+  },
+  "insight-matching-01": {
+    "published_at": "2026-12-23 10:12:52",
+    "published_at_utc": "2026-12-23T10:12:52Z",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18126986011969700",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhSYr0gm38h",
+    "reply_post_id": null,
+    "reply_permalink": null,
+    "topic_tag": "マッチングアプリ",
+    "format": "single_clean_text_with_topic_tag",
+    "code": null,
+    "title": "マッチングアプリで即LINE誘導してくる丁寧すぎる長文の正体"
   }
 }
