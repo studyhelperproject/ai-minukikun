@@ -435,5 +435,20 @@
     "format": "single_clean_text_with_topic_tag",
     "code": null,
     "title": "マッチングアプリで即LINE誘導してくる丁寧すぎる長文の正体"
+  },
+  "insight-kindle-01": {
+    "published_at": "2026-12-25 10:40:57",
+    "published_at_utc": "2026-12-25T10:40:57Z",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18143723083630629",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhXlfAxJROQ",
+    "reply_post_id": null,
+    "reply_permalink": null,
+    "topic_tag": "Webライター",
+    "format": "single_clean_text_with_topic_tag",
+    "code": null,
+    "title": "Kindle出版のAI丸投げ外注で著作権・アカウント停止リスクを避ける基準"
   }
 }
