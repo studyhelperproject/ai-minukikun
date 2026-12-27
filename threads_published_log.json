@@ -450,5 +450,20 @@
     "format": "single_clean_text_with_topic_tag",
     "code": null,
     "title": "Kindle出版のAI丸投げ外注で著作権・アカウント停止リスクを避ける基準"
+  },
+  "insight-youtube-01": {
+    "published_at": "2026-12-27 10:23:41",
+    "published_at_utc": "2026-12-27T10:23:41Z",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18103745780111406",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/DhctGYZESsf",
+    "reply_post_id": null,
+    "reply_permalink": null,
+    "topic_tag": "動画編集",
+    "format": "single_clean_text_with_topic_tag",
+    "code": null,
+    "title": "YouTube解説台本の外注で視聴維持率が落ちる「AI構文」の特徴"
   }
 }
