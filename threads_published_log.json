@@ -465,5 +465,20 @@
     "format": "single_clean_text_with_topic_tag",
     "code": null,
     "title": "YouTube解説台本の外注で視聴維持率が落ちる「AI構文」の特徴"
+  },
+  "topic-press-release": {
+    "published_at": "2026-12-29 11:08:14",
+    "published_at_utc": "2026-12-29T11:08:14Z",
+    "method": "official_api",
+    "media_type": "TEXT",
+    "image_url": null,
+    "post_id": "18008188817808881",
+    "permalink": "https://www.threads.com/@studyhelperproject/post/Dhh7yqKmyHM",
+    "reply_post_id": null,
+    "reply_permalink": null,
+    "topic_tag": "ChatGPT",
+    "format": "single_clean_text_with_topic_tag",
+    "code": null,
+    "title": "広報・PR記事やインタビュー原稿の「AI要約丸投げ」を検収前に見破る品質管理ツール"
   }
 }
